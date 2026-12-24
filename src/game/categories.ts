@@ -1,0 +1,104 @@
+import type { Level, Snapshot } from '../data/types.ts';
+
+export interface Category {
+  /** Short and stable, because it appears in share links. */
+  id: string;
+  label: string;
+  description: string;
+  group: string;
+  matches(level: Level): boolean;
+}
+
+/** A category that has enough levels to be used, with the IDs of those levels. */
+export interface PlayableCategory extends Category {
+  levelIds: ReadonlySet<string>;
+}
+
+const MIN_LEVELS = 40;
+
+const slug = (text: string) =>
+  text.toLowerCase().replaceAll('+', '-plus').replace(/[^a-z0-9.]+/g, '-');
+
+function tagCategories(snapshot: Snapshot): Category[] {
+  return snapshot.tags.map((tag) => ({
+    id: slug(tag.name),
+    label: tag.name,
+    description: tag.description,
+    group: tag.group,
+    matches: (level) => level.tags.includes(tag.name),
+  }));
+}
+
+function positionCategories(): Category[] {
+  const range = (id: string, label: string, from: number, to: number): Category => ({
+    id,
+    label,
+    description:
+      from === 1 ? `Currently in the top ${to} on AREDL.` : `Currently placed #${from} to #${to} on AREDL.`,
+    group: 'Position',
+    matches: (level) => !level.legacy && level.position >= from && level.position <= to,
+  });
+  return [
+    range('top-150', 'Top 150', 1, 150),
+    range('pos-151-500', '#151–500', 151, 500),
+    range('pos-501-1000', '#501–1000', 501, 1000),
+  ];
+}
+
+function enjoymentCategories(): Category[] {
+  return [70, 80].map((min) => ({
+    id: `enjoy-${min}`,
+    label: `${min}+ enjoyment`,
+    description: `Players rate its enjoyment ${min} or more out of 100 on average.`,
+    group: 'Enjoyment',
+    matches: (level) => level.enjoyment !== null && level.enjoyment >= min,
+  }));
+}
+
+function nlwCategories(levels: Level[]): Category[] {
+  const tiers = [...new Set(levels.map((l) => l.nlwTier).filter((t) => t !== null))].sort();
+  return tiers.map((tier) => ({
+    id: `nlw-${slug(tier)}`,
+    label: `NLW ${tier}`,
+    description: `In the ${tier} tier of the NLW difficulty ranking for extreme demons.`,
+    group: 'NLW tier',
+    matches: (level) => level.nlwTier === tier,
+  }));
+}
+
+function nameCategories(): Category[] {
+  const name = (id: string, label: string, description: string, test: (name: string) => boolean): Category => ({
+    id: `name-${id}`,
+    label,
+    description: `${description} Anything in brackets after the name is ignored.`,
+    group: 'Name',
+    matches: (level) => test(level.baseName),
+  });
+  const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) =>
+    name(letter.toLowerCase(), `Starts with ${letter}`, `The name starts with ${letter}.`, (n) =>
+      n.toUpperCase().startsWith(letter),
+    ),
+  );
+  return [
+    name('one-word', 'One word', 'The name has no spaces.', (n) => !/\s/.test(n)),
+    name('multi-word', '2+ words', 'The name has at least two words.', (n) => /\s/.test(n)),
+    name('short', '5 or fewer characters', 'The name is at most 5 characters, counting spaces.', (n) => [...n].length <= 5),
+    name('digit', 'Has a digit', 'The name contains a digit from 0 to 9.', (n) => /\d/.test(n)),
+    name('caps', 'ALL CAPS', 'Every letter in the name is a capital.', (n) => n === n.toUpperCase() && n !== n.toLowerCase()),
+    ...letters,
+  ];
+}
+
+/** Every category with enough main-list levels to be used on a board. */
+export function buildCategories(snapshot: Snapshot): PlayableCategory[] {
+  const levels = snapshot.levels.filter((l) => !l.legacy);
+  return [
+    ...tagCategories(snapshot),
+    ...positionCategories(),
+    ...enjoymentCategories(),
+    ...nlwCategories(levels),
+    ...nameCategories(),
+  ]
+    .map((c) => ({ ...c, levelIds: new Set(levels.filter((l) => c.matches(l)).map((l) => l.id)) }))
+    .filter((c) => c.levelIds.size >= MIN_LEVELS);
+}
