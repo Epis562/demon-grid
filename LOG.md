@@ -1,0 +1,47 @@
+# Project log
+
+What has been done on the game, newest day first. Within a day, entries are in the order they happened. Simulation figures were correct when written and change with the data and settings.
+
+## 2026-12-25
+
+### Playtest feedback and research
+- Added `IDEAS.md` for ideas from playtesting.
+- Checked AREDL for record data. One request returns the record count of every level, and one request per player returns everything they have completed. No login is needed.
+- "Verified by" categories mostly won't work: even Zoink (15) and Zeronium (37) have fewer than 40 verified levels on the main list.
+- Checked Pointercrate. Its API is public and includes level IDs, verifiers and records. Its records haven't been compared with AREDL's yet.
+
+### Board balance
+- Raised the minimum answers per square from 5 to 10. The hardest square on a typical board went from 9 answers to 14.
+- Added record count categories: under 25, 100+, 250+ and 500+. Verifications aren't counted. The snapshot now stores record counts.
+- Merged small neighbouring NLW tiers, giving 8 NLW categories. Left out the "Fuck" tier because its 32 levels are spread over the whole list.
+- Changed group weights: Name 2 → 3, NLW tier 1 → 0.5, Position 2 → 1.
+- Stopped Position and NLW tier categories from crossing, because both rank difficulty. They can still be on the same side of a board.
+- Gave 1.9PS a weight of 0.25. It appeared on 5.0% of boards against 1.2% for 2.0, and now appears on about 1.5%.
+- Category labels now shrink to fit, because long tier names were splitting across lines on phones.
+- Links and saved games that use the old separate NLW tiers no longer open.
+
+### Category rarity
+- Simulated 10,000 boards and measured all 73 categories. They range from 27.48% (2.2) to 0.71% (Bossfight).
+- Enjoyment categories and NONG are common because their groups are small. Lowering the weights of Enjoyment and Other would fix this. Not changed.
+- Bossfight has exactly 40 levels, the minimum, so it disappears if it loses one.
+
+### Repository
+- Created the private GitHub repository `Epis562/gd-guessing-game`.
+- Switched the project to a GitHub noreply address and rewrote both commits to use it. GitHub still holds the old commits by ID, so delete and recreate the repository before ever making it public.
+- Added this log and `CLAUDE.md`.
+
+## 2026-12-24
+
+### Planning
+- Checked the AREDL API: 1,715 levels, nearly all tagged, no login needed.
+- Wrote `PLAN.md`. Decided that wrong guesses use a turn, legacy levels are left out, and the game is for extreme demon fans first.
+
+### v1: playable game
+- **Data:** `npm run fetch-data` saves AREDL's levels to `public/data/levels.json`. It refuses to save a snapshot that fails validation or has lost more than 5% of its levels.
+- **Level IDs:** AREDL lists 21 levels twice, as Solo and 2P entries with the same in-game ID. The 2P entries use `<id>_2p`.
+- **Boards:** a generator that only accepts fair boards. It picks a category group by weight, then a category in that group.
+- **Rules:** 9 guesses. Reusing a placed level, or repeating a wrong guess in the same square, is blocked and costs nothing.
+- **Interface:** board, level search, answers for every square at the end, copyable result, saved games, and layouts for desktop and phone.
+- **Links:** they store the six categories instead of a random seed, so a shared board stays the same after a data refresh.
+- Played it in the browser at desktop and phone sizes. Not tested on a real phone, in Safari or in Firefox.
+- Set up git and made the first commit.

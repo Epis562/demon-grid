@@ -1,0 +1,44 @@
+# GD Grid
+
+An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demons that fit both their row and column category. It's a static site with no backend. "GD Grid" is a working title.
+
+## Keep the docs current
+
+- **`LOG.md`: update it whenever we do something on the game, in the same turn.** This covers code, data, balance changes, decisions and research findings. Add to today's date, creating the heading at the top if needed. Say what changed and why, in a line or two each. Leave out questions that led nowhere and work unrelated to the game.
+- **`IDEAS.md`:** the user's list of ideas, which you may edit. Add ideas we come up with, and remove those that are built or dropped. Keep the user's own wording.
+- **`PLAN.md`:** the design and build order. Correct it when the game stops matching it.
+
+## Commands
+
+- `npm run dev`: start the game on Vite's dev server
+- `npm test`: run all tests (one file: `npx vitest run tests/board.test.ts`)
+- `npm run typecheck`: check types
+- `npm run build`: check types and build into `dist/`
+- `npm run fetch-data`: refresh `public/data/levels.json` from AREDL
+
+Run the tests and type check after changing code. Check interface changes in the browser at desktop and phone width.
+
+## Structure
+
+- `scripts/fetch-aredl.ts`: the only code that calls AREDL. The game reads the saved snapshot and never calls the API.
+- `src/data/`: our level format, plus conversion and validation of AREDL's data
+- `src/game/`: categories, board generator, rules, search and saved games. No React here.
+- `src/ui/`: React components and `styles.css`
+- `tests/`: the board, data and search tests use the real snapshot, so a data refresh can make them fail
+
+Node runs the `.ts` files directly. Keep the `.ts` or `.tsx` extension in imports, and avoid syntax that needs compiling, such as enums.
+
+## Things to know
+
+- **Level IDs are strings.** AREDL lists some levels twice, as Solo and 2P entries with the same in-game ID. The 2P entry is `<id>_2p`.
+- **Missing data is `null` and must never match a category.**
+- **Category IDs appear in share links and saved games.** Renaming or removing one breaks them, so mention it when you do.
+- **A category needs at least 40 main-list levels** (`MIN_LEVELS` in `categories.ts`). Small ones can appear or disappear after a data refresh.
+- **Fairness rules and weights are at the top of `src/game/board.ts`.** A new group whose categories exclude or contain each other must be added to `NO_CROSSING`, and to `exclusive` in `tests/board.test.ts`.
+- **Measure balance changes.** A category's rarity depends on what it can pair with, not only its weight. Compare a few thousand boards before and after, using a throwaway script outside the project that imports `buildCategories` and `generateBoard`.
+
+## Git
+
+- The GitHub repository is private. Commit or push only when the user asks.
+- Commits must use the GitHub noreply address set in this clone's local git config. The global config has a personal address, so set the local one again in a new clone.
+- Don't put personal details, such as email addresses, in project files.
