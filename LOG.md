@@ -47,6 +47,7 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Fixed row labels that didn't fill their row's height in some browsers.
 - Made the squares grey with a faint red tint instead of red, so the board stands out from the cave.
 - Recoloured the buttons to go with them: New board is gold, the copy buttons are the same tinted grey and Give up is a brighter red.
+- Closed the gaps in the corners of the black outline on buttons, squares and guess blocks.
 
 ## 2026-12-24
 
