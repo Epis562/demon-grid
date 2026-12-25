@@ -3,6 +3,10 @@ import { convertAredl, findProblems, type AredlLevel } from '../src/data/aredl.t
 import { snapshot } from './snapshot.ts';
 
 const tag = { id: 't1', name: 'Wave', description: 'Mostly wave.', category: 'Gamemode' };
+const counts = [
+  { level: null, records: 99 },
+  { level: { level_id: 5, two_player: false }, records: 7 },
+];
 const raw = (over: Partial<AredlLevel> = {}): AredlLevel => ({
   name: 'Doppler (Solo)',
   position: 1,
@@ -18,17 +22,17 @@ const raw = (over: Partial<AredlLevel> = {}): AredlLevel => ({
 
 describe('convertAredl', () => {
   it('removes the suffix and resolves tags', () => {
-    const [level] = convertAredl([raw()], [tag], '').levels;
-    expect(level).toMatchObject({ id: '5', baseName: 'Doppler', tags: ['Wave'], enjoyment: null });
+    const [level] = convertAredl([raw()], [tag], counts, '').levels;
+    expect(level).toMatchObject({ id: '5', baseName: 'Doppler', tags: ['Wave'], enjoyment: null, records: 7 });
   });
 
   it('keeps solo and two-player entries of one level apart', () => {
-    const { levels } = convertAredl([raw(), raw({ two_player: true, position: 2 })], [tag], '');
-    expect(levels.map((l) => l.id)).toEqual(['5', '5_2p']);
+    const { levels } = convertAredl([raw(), raw({ two_player: true, position: 2 })], [tag], counts, '');
+    expect(levels.map((l) => [l.id, l.records])).toEqual([['5', 7], ['5_2p', null]]);
   });
 
   it('rejects unknown tags', () => {
-    expect(() => convertAredl([raw({ tags: ['nope'] })], [tag], '')).toThrow(/unknown tag/);
+    expect(() => convertAredl([raw({ tags: ['nope'] })], [tag], [], '')).toThrow(/unknown tag/);
   });
 });
 
@@ -42,8 +46,8 @@ describe('findProblems', () => {
     expect(findProblems(smaller, snapshot)).toHaveLength(1);
   });
 
-  it('refuses duplicates and missing tags', () => {
-    const levels = snapshot.levels.map((l) => ({ ...l, id: '1', tags: [] }));
-    expect(findProblems({ ...snapshot, levels })).toHaveLength(2);
+  it('refuses duplicates, missing tags and missing record counts', () => {
+    const levels = snapshot.levels.map((l) => ({ ...l, id: '1', tags: [], records: null }));
+    expect(findProblems({ ...snapshot, levels })).toHaveLength(3);
   });
 });

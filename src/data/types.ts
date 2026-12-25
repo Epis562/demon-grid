@@ -13,6 +13,8 @@ export interface Level {
   enjoyment: number | null;
   nlwTier: string | null;
   songId: number | null;
+  /** Accepted AREDL records, not counting verifications. */
+  records: number | null;
 }
 
 export interface Tag {

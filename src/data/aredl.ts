@@ -20,13 +20,28 @@ export interface AredlTag {
   category: string;
 }
 
-export function convertAredl(rawLevels: AredlLevel[], rawTags: AredlTag[], generatedAt: string): Snapshot {
+/** One row of /statistics/records. The row without a level is the total for the whole list. */
+export interface AredlRecordCount {
+  level: { level_id: number; two_player: boolean } | null;
+  records: number;
+}
+
+const levelKey = (l: { level_id: number; two_player: boolean }) =>
+  l.two_player ? `${l.level_id}_2p` : String(l.level_id);
+
+export function convertAredl(
+  rawLevels: AredlLevel[],
+  rawTags: AredlTag[],
+  rawCounts: AredlRecordCount[],
+  generatedAt: string,
+): Snapshot {
+  const recordCounts = new Map(rawCounts.flatMap((c) => (c.level ? [[levelKey(c.level), c.records] as const] : [])));
   const tagNames = new Map(rawTags.map((t) => [t.id, t.name]));
 
   const tags: Tag[] = rawTags.map((t) => ({ name: t.name, description: t.description, group: t.category }));
 
   const levels: Level[] = rawLevels.map((l) => ({
-    id: l.two_player ? `${l.level_id}_2p` : String(l.level_id),
+    id: levelKey(l),
     name: l.name.trim(),
     baseName: l.name.replace(/\s*\([^)]*\)\s*$/, '').trim() || l.name.trim(),
     position: l.position,
@@ -39,6 +54,7 @@ export function convertAredl(rawLevels: AredlLevel[], rawTags: AredlTag[], gener
     enjoyment: l.edel_enjoyment ?? null,
     nlwTier: l.nlw_tier ?? null,
     songId: l.song ?? null,
+    records: recordCounts.get(levelKey(l)) ?? null,
   }));
 
   levels.sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
@@ -61,6 +77,9 @@ export function findProblems(next: Snapshot, previous?: Snapshot): string[] {
 
   const tagged = levels.filter((l) => l.tags.length > 0).length;
   if (tagged < levels.length * 0.9) problems.push(`only ${tagged} of ${levels.length} levels have tags`);
+
+  const counted = levels.filter((l) => l.records !== null).length;
+  if (counted < levels.length * 0.9) problems.push(`only ${counted} of ${levels.length} levels have record counts`);
 
   if (previous && levels.length < previous.levels.length * (1 - MAX_SHRINK)) {
     problems.push(`level count fell from ${previous.levels.length} to ${levels.length}`);

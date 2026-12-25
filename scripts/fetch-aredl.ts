@@ -2,7 +2,7 @@
 // Usage: npm run fetch-data
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { convertAredl, findProblems, type AredlLevel, type AredlTag } from '../src/data/aredl.ts';
+import { convertAredl, findProblems, type AredlLevel, type AredlRecordCount, type AredlTag } from '../src/data/aredl.ts';
 import type { Snapshot } from '../src/data/types.ts';
 
 const API = 'https://api.aredl.net/v2/api/aredl';
@@ -29,13 +29,14 @@ function serialize({ generatedAt, tags, levels }: Snapshot): string {
   return `{"generatedAt":${JSON.stringify(generatedAt)},\n"tags":[\n${lines(tags)}\n],\n"levels":[\n${lines(levels)}\n]}\n`;
 }
 
-const [levels, tags, previous] = await Promise.all([
+const [levels, tags, recordCounts, previous] = await Promise.all([
   getJson<AredlLevel[]>(`${API}/levels`),
   getJson<AredlTag[]>(`${API}/tags`),
+  getJson<AredlRecordCount[]>(`${API}/statistics/records`),
   readPrevious(),
 ]);
 
-const snapshot = convertAredl(levels, tags, new Date().toISOString());
+const snapshot = convertAredl(levels, tags, recordCounts, new Date().toISOString());
 const problems = findProblems(snapshot, previous);
 
 if (problems.length) {

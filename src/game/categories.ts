@@ -55,14 +55,45 @@ function enjoymentCategories(): Category[] {
   }));
 }
 
-function nlwCategories(levels: Level[]): Category[] {
-  const tiers = [...new Set(levels.map((l) => l.nlwTier).filter((t) => t !== null))].sort();
-  return tiers.map((tier) => ({
-    id: `nlw-${slug(tier)}`,
-    label: `NLW ${tier}`,
-    description: `In the ${tier} tier of the NLW difficulty ranking for extreme demons.`,
+function recordCategories(): Category[] {
+  const count = (id: string, label: string, description: string, test: (records: number) => boolean): Category => ({
+    id: `records-${id}`,
+    label,
+    description: `${description} The verification isn’t counted.`,
+    group: 'Records',
+    matches: (level) => level.records !== null && test(level.records),
+  });
+  return [
+    count('under-25', 'Under 25 records', 'Fewer than 25 players have a record on AREDL.', (n) => n < 25),
+    ...[100, 250, 500].map((min) =>
+      count(`${min}`, `${min}+ records`, `At least ${min} players have a record on AREDL.`, (n) => n >= min),
+    ),
+  ];
+}
+
+/**
+ * Hardest first. Small neighbouring tiers are merged so that each category has a fair number of levels.
+ * The "Fuck" tier is left out: it's small, and its levels are spread over the whole list.
+ */
+export const NLW_GROUPS: { label: string; tiers: string[] }[] = [
+  { label: 'Inexorable to Merciless', tiers: ['Inexorable', 'Excruciating', 'Merciless'] },
+  { label: 'Terrifying / Catastrophic', tiers: ['Terrifying', 'Catastrophic'] },
+  { label: 'Relentless / Remorseless', tiers: ['Relentless', 'Remorseless'] },
+  { label: 'Extreme / Insane', tiers: ['Extreme', 'Insane'] },
+  { label: 'Very Hard / Hard', tiers: ['Very Hard', 'Hard'] },
+  { label: 'Medium', tiers: ['Medium'] },
+  { label: 'Easy', tiers: ['Easy'] },
+  { label: 'Beginner', tiers: ['Beginner'] },
+];
+
+function nlwCategories(): Category[] {
+  const names = new Intl.ListFormat('en', { type: 'disjunction' });
+  return NLW_GROUPS.map(({ label, tiers }) => ({
+    id: `nlw-${tiers.map(slug).join('-')}`,
+    label: `NLW ${label}`,
+    description: `In the ${names.format(tiers)} tier of the NLW difficulty ranking for extreme demons.`,
     group: 'NLW tier',
-    matches: (level) => level.nlwTier === tier,
+    matches: (level) => level.nlwTier !== null && tiers.includes(level.nlwTier),
   }));
 }
 
@@ -96,7 +127,8 @@ export function buildCategories(snapshot: Snapshot): PlayableCategory[] {
     ...tagCategories(snapshot),
     ...positionCategories(),
     ...enjoymentCategories(),
-    ...nlwCategories(levels),
+    ...recordCategories(),
+    ...nlwCategories(),
     ...nameCategories(),
   ]
     .map((c) => ({ ...c, levelIds: new Set(levels.filter((l) => c.matches(l)).map((l) => l.id)) }))

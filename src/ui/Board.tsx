@@ -57,7 +57,9 @@ function CategoryLabel({ category }: { category: PlayableCategory }) {
     <>
       <button type="button" className="category" popoverTarget={id} title={category.description}>
         <span className="category-group">{category.group}</span>
-        <span className="category-label">{category.label}</span>
+        <span className="category-label" style={longestWordStyle(category.label)}>
+          {category.label}
+        </span>
       </button>
       <div id={id} popover="auto" className="description">
         {category.description}
@@ -95,7 +97,7 @@ function Square({ name, game, cell, over, answerCount, onOpen }: SquareProps) {
       {/* A new key replays the flash when the same square is missed again. */}
       {missed && !over && <span key={game.guesses.length} className="square-flash" />}
       {solved && (
-        <span className="square-name" style={{ '--longest-word': longestWord(solved.levelName) } as CSSProperties}>
+        <span className="square-name" style={longestWordStyle(solved.levelName)}>
           {solved.levelName}
         </span>
       )}
@@ -109,5 +111,6 @@ function Square({ name, game, cell, over, answerCount, onOpen }: SquareProps) {
   );
 }
 
-/** Used to size names so that long words don't break. */
-const longestWord = (name: string) => Math.max(...name.split(/\s+/).map((word) => word.length));
+/** Lets the CSS size text so that long words don't break. */
+const longestWordStyle = (text: string) =>
+  ({ '--longest-word': Math.max(...text.split(/\s+/).map((word) => word.length)) }) as CSSProperties;

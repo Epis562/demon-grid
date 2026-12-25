@@ -12,7 +12,7 @@ The rest of the plan assumes the defaults below.
 |---|---|---|
 | 1 | Do wrong guesses use up one of the 9 guesses? | Yes, as in Immaculate Grid |
 | 2 | Include the 37 legacy levels? | No, main list only |
-| 3 | How few answers may a square have? | 5 |
+| 3 | How few answers may a square have? | 10 (raised from 5 after playtesting) |
 | 4 | Is the game for extreme demon fans, or everyone? | Extreme demon fans first; a wider mode needs another data source |
 | 5 | What is the game called? | Undecided |
 
@@ -45,6 +45,8 @@ Base URL: `https://api.aredl.net/v2/api`. The endpoints below are public and nee
 |---|---|---|
 | `/aredl/levels` | Name, position, tag IDs, enjoyment, NLW and GDDL tier, song ID, in-game level ID | 1 (about 1 MB) |
 | `/aredl/tags` | Tag name, description and category | 1 |
+| `/aredl/statistics/records` | Record count for every level | 1 |
+| `/aredl/profile/user/{id}` | Everything a player has completed | 1 per player |
 | `/aredl/levels/{level_id}` | Publisher, verification, packs | 1 per level |
 | `/aredl/levels/{level_id}/creators` | Creators | 1 per level |
 
@@ -62,7 +64,7 @@ Measured coverage, out of 1,715 levels:
 
 A script saves the data to a JSON file that ships with the site. This keeps the game fast, keeps it working if AREDL is down, and avoids loading their server.
 
-- **v1** uses only the first two endpoints, so a refresh is 2 requests.
+- **v1** uses only the first three endpoints, so a refresh is 3 requests.
 - **People categories (v2)** need the per-level endpoints. At 1 request per second, fetching details for every level takes about 29 minutes, and creators would take the same again. Do this once, then fetch only new levels daily and re-check old ones on a slow rotation.
 - The script refuses to replace a good snapshot if the new one fails validation or has lost more than 5% of its levels.
 
@@ -83,6 +85,7 @@ interface Level {
   enjoyment: number | null;
   nlwTier: string | null;
   songId: number | null;
+  records: number | null;  // accepted records, not counting verifications
   publisher?: string;      // v2
   creators?: string[];     // v2
   verifier?: string;       // v2
@@ -124,18 +127,19 @@ interface Category {
 | Other | NONG, 2P, Circles | v1 |
 | Position | Top 150, #151–500, #501–1000 | v1 |
 | Enjoyment | 70 or more, 80 or more | v1 |
-| NLW tier | Beginner, Insane, Extreme | v1 |
+| Records | Under 25, 100+, 250+, 500+ | v1 |
+| NLW tier | 8 categories; small neighbouring tiers are merged, such as Extreme / Insane | v1 |
 | Name | One word, starts with S, 5 characters or fewer, contains a digit | v1 |
 | People | Published, created or verified by a named person | v2 |
 
-A category needs at least 40 matching levels to be used. v1 has **74 usable categories**.
+A category needs at least 40 matching levels to be used. v1 has **73 usable categories**.
 
 ## 5. Grid generator
 
 1. Pick 6 categories at random: 3 rows and 3 columns. Each pick chooses a group first, using weights, then a category in that group. This stops large groups, such as starting letters, from crowding out the rest.
 2. Reject the board if any group appears more than twice.
-3. Reject it if a row and a column share a group whose categories exclude or nest inside each other: Version, Length, Position, Enjoyment, NLW tier or Name. Gamemode, Gameplay and Other can cross, since levels often have several of those tags.
-4. Reject it if any square has fewer than 5 or more than 300 answers.
+3. Reject it if a row and a column share a group whose categories exclude or nest inside each other: Version, Length, Position, Enjoyment, Records, NLW tier or Name. Position and NLW tier can't cross each other either, because both rank difficulty. Gamemode, Gameplay and Other can cross, since levels often have several of those tags.
+4. Reject it if any square has fewer than 10 or more than 300 answers.
 5. Reject it if any two categories on the board share over 90% of the smaller one, because the other then adds almost nothing.
 6. Reject it unless 9 different levels can fill the board (a bipartite matching check).
 7. Otherwise accept it. If not, try again.
@@ -145,13 +149,13 @@ Measured over 20,000 tries per setting, before group weights were added:
 | Answers per square | Tries accepted | Average tries needed |
 |---|---|---|
 | 3–300 | 15.2% | 7 |
-| **5–300 (default)** | **9.7%** | **10** |
+| 5–300 | 9.7% | 10 |
 | 5–150 | 5.0% | 20 |
-| 10–300 | 4.0% | 25 |
+| **10–300 (used now)** | **4.0%** | **25** |
 
-In the built game, the slowest of 2,000 boards took under 6 ms. Step 6 never rejected a board in these tests, but it is cheap and guarantees the board can be solved.
+In the built game, the slowest of 3,000 boards took about 15 ms. Step 6 never rejected a board in these tests, but it is cheap and guarantees the board can be solved.
 
-In 2,000 boards, the most common category (#501–1000) was on 26% and the rarest were on about 1%. Change `GROUP_WEIGHTS` in `src/game/board.ts` if boards feel repetitive.
+In 3,000 boards, the most common category (Wave) was on 26% and the rarest were on about 1%. Change `GROUP_WEIGHTS` or `CATEGORY_WEIGHTS` in `src/game/board.ts` if boards feel repetitive. 1.9PS is weighted down to appear about as often as 2.0.
 
 **Difficulty:** use the smallest square on the board as a first estimate. Answer count isn't the same as difficulty, because famous levels are easier to recall, so tune this through playtesting.
 

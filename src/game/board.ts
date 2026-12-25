@@ -13,14 +13,17 @@ export interface Board {
   answers: ReadonlySet<string>[];
 }
 
-const MIN_ANSWERS = 5;
+const MIN_ANSWERS = 10;
 const MAX_ANSWERS = 300;
 const MAX_PER_GROUP = 2;
 const MAX_OVERLAP = 0.9;
 const MAX_TRIES = 10_000;
 
-/** Categories in these groups exclude or contain each other, so they must not cross. */
-const NO_CROSSING = new Set(['Version', 'Length', 'Position', 'Enjoyment', 'NLW tier', 'Name']);
+/**
+ * Rows and columns must not both use groups from the same set. Within one of these groups, categories
+ * exclude or contain each other. Position and NLW tier both rank difficulty, so they nearly do too.
+ */
+const NO_CROSSING = [['Version'], ['Length'], ['Position', 'NLW tier'], ['Enjoyment'], ['Records'], ['Name']];
 
 /** How often each group is drawn. Groups not listed get 1. */
 const GROUP_WEIGHTS: Record<string, number> = {
@@ -28,8 +31,14 @@ const GROUP_WEIGHTS: Record<string, number> = {
   Gamemode: 4,
   Version: 2,
   Length: 2,
-  Position: 2,
-  Name: 2,
+  Name: 3,
+  'NLW tier': 0.5,
+};
+
+/** How often each category is drawn within its group. Categories not listed get 1. */
+const CATEGORY_WEIGHTS: Record<string, number> = {
+  // Pairs with more categories than 2.0, so at equal weight it appears four times as often.
+  '1.9ps': 0.25,
 };
 
 export function createBoard(rows: PlayableCategory[], columns: PlayableCategory[]): Board {
@@ -72,23 +81,25 @@ export function isFairBoard({ rows, columns, answers }: Board): boolean {
 
   const perGroup = Map.groupBy(all, (c) => c.group);
   if ([...perGroup.values()].some((members) => members.length > MAX_PER_GROUP)) return false;
-  if (rows.some((r) => NO_CROSSING.has(r.group) && columns.some((c) => c.group === r.group))) return false;
+  const uses = (axis: PlayableCategory[], groups: string[]) => axis.some((c) => groups.includes(c.group));
+  if (NO_CROSSING.some((groups) => uses(rows, groups) && uses(columns, groups))) return false;
 
   if (answers.some((a) => a.size < MIN_ANSWERS || a.size > MAX_ANSWERS)) return false;
   if (all.some((a, i) => all.slice(i + 1).some((b) => isRedundant(a, b)))) return false;
   return canBeFilled(answers);
 }
 
+function pickWeighted<T>(items: T[], weight: (item: T) => number, random: () => number): T {
+  let roll = random() * items.reduce((sum, item) => sum + weight(item), 0);
+  return items.find((item) => (roll -= weight(item)) < 0) ?? items.at(-1)!;
+}
+
 /** Picks a group by weight and then a category in it, so large groups don't crowd out small ones. */
 function pickCategories(categories: PlayableCategory[], random: () => number): PlayableCategory[] {
   const groups = [...Map.groupBy(categories, (c) => c.group)];
-  const weight = (group: string) => GROUP_WEIGHTS[group] ?? 1;
-  const total = groups.reduce((sum, [group]) => sum + weight(group), 0);
-
   return Array.from({ length: SIZE * 2 }, () => {
-    let roll = random() * total;
-    const [, members] = groups.find(([group]) => (roll -= weight(group)) < 0) ?? groups.at(-1)!;
-    return members[Math.floor(random() * members.length)]!;
+    const [, members] = pickWeighted(groups, ([group]) => GROUP_WEIGHTS[group] ?? 1, random);
+    return pickWeighted(members, (c) => CATEGORY_WEIGHTS[c.id] ?? 1, random);
   });
 }
 

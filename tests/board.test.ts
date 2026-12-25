@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { boardFromId, canBeFilled, generateBoard } from '../src/game/board.ts';
-import { buildCategories } from '../src/game/categories.ts';
+import { buildCategories, NLW_GROUPS } from '../src/game/categories.ts';
 import { snapshot } from './snapshot.ts';
 
 const categories = buildCategories(snapshot);
 const levels = new Map(snapshot.levels.map((l) => [l.id, l]));
-const exclusive = ['Version', 'Length', 'Position', 'Enjoyment', 'NLW tier', 'Name'];
+const exclusive = ['Version', 'Length', 'Position', 'Enjoyment', 'Records', 'NLW tier', 'Name'];
 
 describe('categories', () => {
   it('have unique, link-safe IDs and at least 40 main-list levels', () => {
@@ -18,11 +18,19 @@ describe('categories', () => {
   });
 
   it('never match missing data', () => {
-    const blank = { ...snapshot.levels[0]!, enjoyment: null, nlwTier: null };
-    const rated = categories.filter((c) => ['Enjoyment', 'NLW tier'].includes(c.group));
+    const blank = { ...snapshot.levels[0]!, enjoyment: null, nlwTier: null, records: null };
+    const rated = categories.filter((c) => ['Enjoyment', 'Records', 'NLW tier'].includes(c.group));
     expect(rated.length).toBeGreaterThan(0);
     expect(rated.some((c) => c.matches(blank))).toBe(false);
   });
+});
+
+it('puts every NLW tier in one group, except the one left out', () => {
+  const grouped = NLW_GROUPS.flatMap((g) => g.tiers);
+  const inData = new Set(snapshot.levels.map((l) => l.nlwTier).filter((t) => t !== null));
+  expect(new Set(grouped).size).toBe(grouped.length);
+  expect([...inData].filter((t) => !grouped.includes(t))).toEqual(['Fuck']);
+  expect(grouped.filter((t) => !inData.has(t))).toEqual([]);
 });
 
 describe('generateBoard', () => {
@@ -35,8 +43,9 @@ describe('generateBoard', () => {
       rows.forEach((row, r) =>
         columns.forEach((column, c) => {
           if (row.group === column.group) expect(exclusive).not.toContain(row.group);
+          expect([row.group, column.group].sort()).not.toEqual(['NLW tier', 'Position']);
           const cell = answers[r * 3 + c]!;
-          expect(cell.size).toBeGreaterThanOrEqual(5);
+          expect(cell.size).toBeGreaterThanOrEqual(10);
           expect(cell.size).toBeLessThanOrEqual(300);
           expect(cell.size).toBeLessThanOrEqual(0.9 * Math.min(row.levelIds.size, column.levelIds.size));
           for (const id of cell) {
