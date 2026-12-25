@@ -8,7 +8,10 @@ import { AnswersDialog } from './AnswersDialog.tsx';
 import { Board } from './Board.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 import { CopyButton } from './CopyButton.tsx';
+import { Ground } from './Ground.tsx';
 import { GuessDialog } from './GuessDialog.tsx';
+import { GuessTrack } from './GuessTrack.tsx';
+import logo from './images/logo.png';
 import { useGame } from './useGame.ts';
 
 interface Props {
@@ -50,64 +53,63 @@ export function GameScreen({ snapshot, categories }: Props) {
   if (lastGuess) {
     message = lastGuess.correct ? `${lastGuess.levelName} fits!` : `${lastGuess.levelName} doesn’t fit that square.`;
   }
+  const tone = lastGuess ? (lastGuess.correct ? 'right' : 'wrong') : '';
 
   return (
     <>
       <header className="top">
-        <h1>Demon Grid</h1>
-        <nav aria-label="Board">
-          <CopyButton label="Copy link" text={link} className="button quiet" />
-          <button
-            type="button"
-            className="button quiet"
-            onClick={() => (playing && game.guesses.length > 0 ? setDialog({ type: 'new-board' }) : startNew())}
-          >
-            New board
-          </button>
-        </nav>
+        <h1>
+          <img src={logo} width={1053} height={144} alt="Demon Grid" />
+        </h1>
+        <div className="status" role="status">
+          {playing ? (
+            <p className={tone}>{message}</p>
+          ) : (
+            <>
+              <h2>{HEADINGS[state]}</h2>
+              <p>
+                You filled {score(game)} of {CELL_COUNT} squares. Pick any square to see every level that fits.
+              </p>
+            </>
+          )}
+        </div>
       </header>
 
       <main>
+        <GuessTrack game={game} />
         <Board key={board.id} board={board} game={game} onOpen={openSquare} />
-
-        <section className="panel" aria-label="Game status">
+        <div className="actions">
           {playing ? (
             <>
-              <p className="guesses">
-                <strong>{left}</strong> {left === 1 ? 'guess' : 'guesses'} left
-              </p>
-              <p className="message" role="status">
-                {message}
-              </p>
+              <button
+                type="button"
+                className="button quiet"
+                onClick={() => (game.guesses.length > 0 ? setDialog({ type: 'new-board' }) : startNew())}
+              >
+                New board
+              </button>
+              <CopyButton label="Copy link" text={link} className="button quiet" />
               <button type="button" className="button quiet" onClick={() => setDialog({ type: 'give-up' })}>
                 Give up
               </button>
             </>
           ) : (
             <>
-              <div role="status">
-                <h2>{HEADINGS[state]}</h2>
-                <p className="guesses">
-                  <strong>{score(game)}</strong> out of {CELL_COUNT}
-                </p>
-                <p className="message">Pick any square to see every level that fits.</p>
-              </div>
-              <div className="actions">
-                <CopyButton label="Copy result" text={shareText(game, link)} />
-                <button type="button" className="button" onClick={startNew}>
-                  Play another
-                </button>
-              </div>
+              <button type="button" className="button" onClick={startNew}>
+                Play another
+              </button>
+              <CopyButton label="Copy result" text={shareText(game, link)} className="button quiet" />
+              <CopyButton label="Copy link" text={link} className="button quiet" />
             </>
           )}
-        </section>
+        </div>
       </main>
 
-      <footer>
+      <Ground game={game}>
         Level data from <a href="https://aredl.net/">AREDL</a>, saved{' '}
         {new Date(snapshot.generatedAt).toLocaleDateString('en', { dateStyle: 'medium' })}. Extreme demons on the main
         list only. A fan project, not affiliated with AREDL or RobTop Games.
-      </footer>
+      </Ground>
 
       {dialog?.type === 'square' && mode === 'guess' && (
         <GuessDialog

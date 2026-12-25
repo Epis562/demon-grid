@@ -1,7 +1,7 @@
 import { useId, type CSSProperties } from 'react';
-import { SIZE, type Board as BoardData } from '../game/board.ts';
+import { CELL_COUNT, SIZE, type Board as BoardData } from '../game/board.ts';
 import type { PlayableCategory } from '../game/categories.ts';
-import { outcome, solvedBy, type Game } from '../game/game.ts';
+import { outcome, score, solvedBy, type Game } from '../game/game.ts';
 
 interface Props {
   board: BoardData;
@@ -15,7 +15,12 @@ export function Board({ board, game, onOpen }: Props) {
     <table className="board">
       <thead>
         <tr>
-          <td />
+          <td className="score">
+            <strong>
+              {score(game)}/{CELL_COUNT}
+            </strong>{' '}
+            filled
+          </td>
           {board.columns.map((category) => (
             <th key={category.id} scope="col">
               <CategoryLabel category={category} />

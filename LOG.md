@@ -34,6 +34,18 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Named the game Demon Grid, replacing the working title "GD Grid" in the game, copied results and docs. Renamed the GitHub repository to `Epis562/demon-grid`. The project folder is still called `gd-guessing-game`, and saved games keep their old storage key so none are lost.
 - Tightened the header on phones so the longer name and the buttons stay on one line.
 
+### Visual redesign
+- Restyled the game around the new logo: its four bands of orange, black outline and pixel steps are now used for squares, buttons and dialogs, over a dark cave. Dashllion and AREDL were the references.
+- Moved to one centred column, with the logo and messages above the board and the buttons below it. Squares are wide on desktop, which leaves room for level thumbnails later, and stay square on phones.
+- Added a row of nine blocks showing each guess as right, wrong or still to come, and the number of filled squares in the board's empty corner.
+- Added a cube that moves along the ground with each guess and jumps when one is right. It is also the site icon. Movement is off for people who ask their device for reduced motion.
+- Replaced the Lilita One and Nunito fonts with Saira, whose narrow widths fit long level names. No category label breaks across lines at 375px wide, but 11 level names have a word too long to stay whole there.
+- Cropped the logo's empty edges and saved it with a palette: 18 KB to 5 KB, with identical pixels.
+- Checked in the browser at phone, tablet and desktop sizes. Not tested on a real phone, in Safari or in Firefox.
+- Switched to a gold version of the logo and made the game red. Gold marks things to act on, such as guesses left, the main button and the highlighted search result. The cave, squares, borders and cube are red.
+- Gave dialogs and category descriptions a raised frame shaded on all four sides, with the same notched corners as the buttons. Before, only the bottom edge had depth.
+- Fixed row labels that didn't fill their row's height in some browsers.
+
 ## 2026-12-24
 
 ### Planning

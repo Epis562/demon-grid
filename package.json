@@ -12,8 +12,7 @@
     "fetch-data": "node scripts/fetch-aredl.ts"
   },
   "dependencies": {
-    "@fontsource-variable/nunito": "^5.3.1",
-    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource-variable/saira": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
