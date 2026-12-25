@@ -45,6 +45,8 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Switched to a gold version of the logo and made the game red. Gold marks things to act on, such as guesses left, the main button and the highlighted search result. The cave, squares, borders and cube are red.
 - Gave dialogs and category descriptions a raised frame shaded on all four sides, with the same notched corners as the buttons. Before, only the bottom edge had depth.
 - Fixed row labels that didn't fill their row's height in some browsers.
+- Made the squares grey with a faint red tint instead of red, so the board stands out from the cave.
+- Recoloured the buttons to go with them: New board is gold, the copy buttons are the same tinted grey and Give up is a brighter red.
 
 ## 2026-12-24
 

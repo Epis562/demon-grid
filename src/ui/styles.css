@@ -148,30 +148,30 @@ a {
 }
 
 .button.quiet {
-  --top: var(--stone-lit);
-  --face: var(--stone);
-  --low: var(--stone-low);
-  --deep: var(--stone-deep);
+  --top: #8a686e;
+  --face: #5a4045;
+  --low: #4c3539;
+  --deep: #2b1c1f;
   color: var(--ink);
   font-weight: 700;
 }
 
 .button.quiet:hover {
-  --face: #702431;
-  --low: #5f1c28;
+  --face: #6c4f55;
+  --low: #5e4349;
 }
 
 .button.danger {
-  --top: #e5484d;
-  --face: #c42b31;
-  --low: #ab2228;
-  --deep: #6f1216;
+  --top: #ff6b70;
+  --face: #db2832;
+  --low: #c41f29;
+  --deep: #7d0f17;
   color: #fff;
 }
 
 .button.danger:hover {
-  --face: #d33a40;
-  --low: #bb2b31;
+  --face: #e23a43;
+  --low: #cf2832;
 }
 
 /* A raised frame, lit from the top left, standing on a thick base. The outline goes around both. */
@@ -413,10 +413,10 @@ main {
 }
 
 .square {
-  --top: var(--stone-lit);
-  --face: var(--stone);
-  --low: var(--stone-low);
-  --deep: var(--stone-deep);
+  --top: #6b4b50;
+  --face: #453034;
+  --low: #392629;
+  --deep: #1f1315;
   container-type: size;
   position: relative;
   display: grid;
@@ -442,12 +442,12 @@ main {
   background:
     linear-gradient(currentColor 0 0) center / 100% 34% no-repeat,
     linear-gradient(currentColor 0 0) center / 34% 100% no-repeat;
-  color: #a34553;
+  color: #8a686e;
 }
 
 .square:not([aria-disabled]):hover {
-  --face: #702431;
-  --low: #5f1c28;
+  --face: #5a4045;
+  --low: #4c3539;
 }
 
 .square.open:hover::before {
@@ -468,9 +468,9 @@ main {
 }
 
 .square.unsolved {
-  --top: var(--stone-low);
-  --face: #330e16;
-  --low: var(--stone-deep);
+  --top: #3d2a2e;
+  --face: #2c1d20;
+  --low: #241719;
 }
 
 .square-name {

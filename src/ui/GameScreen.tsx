@@ -83,13 +83,13 @@ export function GameScreen({ snapshot, categories }: Props) {
             <>
               <button
                 type="button"
-                className="button quiet"
+                className="button"
                 onClick={() => (game.guesses.length > 0 ? setDialog({ type: 'new-board' }) : startNew())}
               >
                 New board
               </button>
               <CopyButton label="Copy link" text={link} className="button quiet" />
-              <button type="button" className="button quiet" onClick={() => setDialog({ type: 'give-up' })}>
+              <button type="button" className="button danger" onClick={() => setDialog({ type: 'give-up' })}>
                 Give up
               </button>
             </>
