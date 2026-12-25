@@ -54,7 +54,7 @@ export function GameScreen({ snapshot, categories }: Props) {
   return (
     <>
       <header className="top">
-        <h1>GD Grid</h1>
+        <h1>Demon Grid</h1>
         <nav aria-label="Board">
           <CopyButton label="Copy link" text={link} className="button quiet" />
           <button

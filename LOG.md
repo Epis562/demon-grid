@@ -30,6 +30,10 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Switched the project to a GitHub noreply address and rewrote both commits to use it. GitHub still holds the old commits by ID, so delete and recreate the repository before ever making it public.
 - Added this log and `CLAUDE.md`.
 
+### Name
+- Named the game Demon Grid, replacing the working title "GD Grid" in the game, copied results and docs. Renamed the GitHub repository to `Epis562/demon-grid`. The project folder is still called `gd-guessing-game`, and saved games keep their old storage key so none are lost.
+- Tightened the header on phones so the longer name and the buttons stay on one line.
+
 ## 2026-12-24
 
 ### Planning

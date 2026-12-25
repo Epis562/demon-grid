@@ -1,4 +1,4 @@
-# Geometry Dash grid game: plan
+# Demon Grid: plan
 
 An Immaculate Grid-style game. The player fills a 3×3 board with Geometry Dash levels, and each level must match both its row category and its column category.
 
@@ -14,7 +14,7 @@ The rest of the plan assumes the defaults below.
 | 2 | Include the 37 legacy levels? | No, main list only |
 | 3 | How few answers may a square have? | 10 (raised from 5 after playtesting) |
 | 4 | Is the game for extreme demon fans, or everyone? | Extreme demon fans first; a wider mode needs another data source |
-| 5 | What is the game called? | Undecided |
+| 5 | What is the game called? | Demon Grid |
 
 ## 2. Game rules
 

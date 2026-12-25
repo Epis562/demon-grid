@@ -1,6 +1,6 @@
-# GD Grid
+# Demon Grid
 
-An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demons that fit both their row and column category. It's a static site with no backend. "GD Grid" is a working title.
+An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demons that fit both their row and column category. It's a static site with no backend.
 
 ## Keep the docs current
 

@@ -1,5 +1,6 @@
 import type { Game } from './game.ts';
 
+// Uses the game's old working title. Renaming it would lose everyone's saved games.
 const KEY = 'gd-grid:games';
 const MAX_GAMES = 20;
 

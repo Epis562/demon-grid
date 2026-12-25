@@ -58,5 +58,5 @@ export const giveUp = (game: Game): Game => (outcome(game) === 'playing' ? { ...
 export function shareText(game: Game, url: string): string {
   const squares = Array.from({ length: CELL_COUNT }, (_, cell) => (solvedBy(game, cell) ? '🟩' : '⬛'));
   const lines = Array.from({ length: SIZE }, (_, row) => squares.slice(row * SIZE, (row + 1) * SIZE).join(''));
-  return [`GD Grid ${score(game)}/${CELL_COUNT}`, ...lines, url].join('\n');
+  return [`Demon Grid ${score(game)}/${CELL_COUNT}`, ...lines, url].join('\n');
 }

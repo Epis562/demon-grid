@@ -106,6 +106,22 @@ button {
   gap: 0.5rem;
 }
 
+/* Keeps the name and buttons on one line on phones. */
+@media (max-width: 26rem) {
+  .top {
+    column-gap: 0.5rem;
+  }
+
+  .top h1 {
+    font-size: 1.5rem;
+  }
+
+  .top .button {
+    padding-inline: 0.65rem;
+    font-size: 0.9375rem;
+  }
+}
+
 footer {
   margin-top: auto;
   font-size: 0.8125rem;

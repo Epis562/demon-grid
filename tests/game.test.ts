@@ -69,5 +69,5 @@ describe('ending', () => {
 });
 
 it('builds share text', () => {
-  expect(shareText(play([[0, 'r0'], [4, 'r4'], [5, 'x1']]), 'URL')).toBe('GD Grid 2/9\n🟩⬛⬛\n⬛🟩⬛\n⬛⬛⬛\nURL');
+  expect(shareText(play([[0, 'r0'], [4, 'r4'], [5, 'x1']]), 'URL')).toBe('Demon Grid 2/9\n🟩⬛⬛\n⬛🟩⬛\n⬛⬛⬛\nURL');
 });

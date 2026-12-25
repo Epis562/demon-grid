@@ -1,6 +1,6 @@
-# GD Grid
+# Demon Grid
 
-Fill a 3×3 grid with Geometry Dash levels that match both their row and column. "GD Grid" is a working title.
+Fill a 3×3 grid with Geometry Dash levels that match both their row and column.
 
 Needs Node 24 or newer.
 
