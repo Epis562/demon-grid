@@ -29,6 +29,9 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Position categories together stay on about 41% of boards, so the other three each appear less: Top 150 went from 10.0% to 7.6%, and the other two from about 17% to 13%.
 - It can't cross Zoink, wPopoff, Trick or Doggie, who have fewer than 10 levels there, or six broad categories such as 2.1 and Long, which share over 300.
 
+### Docs
+- Moved `IDEAS.md`, `LOG.md` and `PLAN.md` into `docs/`.
+
 ## 2026-12-25
 
 ### Playtest feedback and research
