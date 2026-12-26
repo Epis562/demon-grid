@@ -70,8 +70,8 @@ function recordCategories(): Category[] {
     matches: (level) => level.records !== null && test(level.records),
   });
   return [
-    count('under-25', 'Under 25 records', 'Fewer than 25 players have a record on AREDL.', (n) => n < 25),
-    ...[100, 250, 500].map((min) =>
+    count('under-50', 'Under 50 records', 'Fewer than 50 players have a record on AREDL.', (n) => n < 50),
+    ...[250, 500, 1000].map((min) =>
       count(`${min}`, `${min}+ records`, `At least ${min} players have a record on AREDL.`, (n) => n >= min),
     ),
   ];

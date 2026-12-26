@@ -39,6 +39,8 @@ const GROUP_WEIGHTS: Record<string, number> = {
 const CATEGORY_WEIGHTS: Record<string, number> = {
   // Pairs with more categories than 2.0, so at equal weight it appears four times as often.
   '1.9ps': 0.25,
+  // Outside the top levels, most of these are little known.
+  'records-under-50': 0.5,
 };
 
 export function createBoard(rows: PlayableCategory[], columns: PlayableCategory[]): Board {

@@ -31,6 +31,20 @@ What has been done on the game, newest day first. Within a day, entries are in t
 
 ### Docs
 - Moved `IDEAS.md`, `LOG.md` and `PLAN.md` into `docs/`.
+- Shortened `PLAN.md` to the current design and the work that's left, because this log covers the history.
+
+### Under 25 records
+- After over 20 playtest games, lowered "Under 25 records" to a weight of 0.5. It felt too common, and it is very hard when crossed with a position category other than Top 150, because the levels left are little known.
+- Over 10,000 boards per setting, it went from 11.7% of boards to 6.7%, and those hard crossings went from 1.9% to 1.1%. A weight of 0.25 would give 3.7% and 0.6%.
+- The other record categories each appear 1 to 2 points more often, because they share the group's weight.
+- Then blocked it from crossing any position category except Top 150. It is now on 6.3% of boards, over 6,000 boards.
+- Position categories after the block: any on 38.9% of boards, #151–500 on 12.8%, #501–1000 on 12.3%, #1001+ on 9.4% and Top 150 on 7.0%.
+- 55 main-list levels have 1,000 or more records, so a 1000+ category is possible. It would be on about 2% of boards.
+- Changed the record categories to under 50, 250+, 500+ and 1000+. Under 50 has 743 levels instead of 473, so there are more to choose from, and 100+ was too broad to be interesting. Under 50 keeps the 0.5 weight and the position block.
+- Over 6,000 boards: under 50 is on 5.9%, 250+ on 12.8%, 500+ on 8.4% and 1000+ on 2.5%. There are still 79 categories.
+- Links and saved games that use the old under 25 or 100+ categories no longer open.
+- Removed the position block again. With 743 levels to choose from it's no longer needed, and it made the category too easy: all of the current top 20 have under 50 records, so those popular levels answered most squares.
+- Over 10,000 boards, under 50 went from 5.3% to 6.5% of boards. Its squares that a top 20 level can answer went from 77% to 73%, and boards where that works for all three of its squares went from 48% to 39%. So the problem is smaller but not gone.
 
 ## 2026-12-25
 
