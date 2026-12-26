@@ -137,7 +137,7 @@ interface Category {
 | Gamemode | Wave, Ship, Cube, UFO, Ball | v1 |
 | Gameplay | Timings, Memory, High CPS, Duals | v1 |
 | Other | NONG, 2P, Circles | v1 |
-| Position | Top 150, #151–500, #501–1000 | v1 |
+| Position | Top 150, #151–500, #501–1000, #1001+ | v1 |
 | Enjoyment | 70 or more, 80 or more | v1 |
 | Records | Under 25, 100+, 250+, 500+ | v1 |
 | NLW tier | 8 categories; small neighbouring tiers are merged, such as Extreme / Insane | v1 |
@@ -145,7 +145,7 @@ interface Category {
 | Player | Completed by Zoink, wPopoff, Trick, Doggie or Zeronium | v1 |
 | People | Published, created or verified by a named person | v2 |
 
-A category needs at least 40 matching levels to be used. v1 has **78 usable categories**.
+A category needs at least 40 matching levels to be used. v1 has **79 usable categories**.
 
 ## 5. Grid generator
 

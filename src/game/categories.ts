@@ -35,7 +35,11 @@ function positionCategories(): Category[] {
     id,
     label,
     description:
-      from === 1 ? `Currently in the top ${to} on AREDL.` : `Currently placed #${from} to #${to} on AREDL.`,
+      from === 1
+        ? `Currently in the top ${to} on AREDL.`
+        : to === Infinity
+          ? `Currently placed #${from} or lower on AREDL’s main list.`
+          : `Currently placed #${from} to #${to} on AREDL.`,
     group: 'Position',
     matches: (level) => !level.legacy && level.position >= from && level.position <= to,
   });
@@ -43,6 +47,7 @@ function positionCategories(): Category[] {
     range('top-150', 'Top 150', 1, 150),
     range('pos-151-500', '#151–500', 151, 500),
     range('pos-501-1000', '#501–1000', 501, 1000),
+    range('pos-1001-plus', '#1001+', 1001, Infinity),
   ];
 }
 
