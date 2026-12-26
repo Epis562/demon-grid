@@ -10,10 +10,10 @@ Needs Node 24 or newer.
 | `npm run dev` | Starts the game locally |
 | `npm test` | Runs the tests |
 | `npm run build` | Type-checks and builds the site into `dist/` |
-| `npm run fetch-data` | Refreshes `public/data/levels.json` from AREDL |
+| `npm run fetch-data` | Refreshes `public/data/levels.json` from AREDL and Pointercrate |
 
 - `src/game/categories.ts`: the categories
 - `src/game/board.ts`: the fairness rules and category weights
 - `PLAN.md`: the design and what comes next
 
-Level data comes from [AREDL](https://aredl.net/).
+Level data comes from [AREDL](https://aredl.net/). Player completions also come from [Pointercrate](https://pointercrate.com/).

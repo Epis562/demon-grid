@@ -106,9 +106,10 @@ export function GameScreen({ snapshot, categories }: Props) {
       </main>
 
       <Ground game={game}>
-        Level data from <a href="https://aredl.net/">AREDL</a>, saved{' '}
+        Level data from <a href="https://aredl.net/">AREDL</a>, with player completions also from{' '}
+        <a href="https://pointercrate.com/">Pointercrate</a>, saved{' '}
         {new Date(snapshot.generatedAt).toLocaleDateString('en', { dateStyle: 'medium' })}. Extreme demons on the main
-        list only. A fan project, not affiliated with AREDL or RobTop Games.
+        list only. A fan project, not affiliated with AREDL, Pointercrate or RobTop Games.
       </Ground>
 
       {dialog?.type === 'square' && mode === 'guess' && (

@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc",
-    "fetch-data": "node scripts/fetch-aredl.ts"
+    "fetch-data": "node scripts/fetch-data.ts"
   },
   "dependencies": {
     "@fontsource-variable/saira": "^6.0.0",

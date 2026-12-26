@@ -14,14 +14,14 @@ An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demo
 - `npm test`: run all tests (one file: `npx vitest run tests/board.test.ts`)
 - `npm run typecheck`: check types
 - `npm run build`: check types and build into `dist/`
-- `npm run fetch-data`: refresh `public/data/levels.json` from AREDL
+- `npm run fetch-data`: refresh `public/data/levels.json` from AREDL and Pointercrate
 
 Run the tests and type check after changing code. Check interface changes in the browser at desktop and phone width.
 
 ## Structure
 
-- `scripts/fetch-aredl.ts`: the only code that calls AREDL. The game reads the saved snapshot and never calls the API.
-- `src/data/`: our level format, plus conversion and validation of AREDL's data
+- `scripts/fetch-data.ts`: the only code that calls AREDL and Pointercrate. The game reads the saved snapshot and never calls the APIs.
+- `src/data/`: our level format, plus conversion and validation of the two sites' data. `players.ts` lists the players with a category.
 - `src/game/`: categories, board generator, rules, search and saved games. No React here.
 - `src/ui/`: React components and `styles.css`
 - `tests/`: the board, data and search tests use the real snapshot, so a data refresh can make them fail

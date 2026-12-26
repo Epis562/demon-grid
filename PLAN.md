@@ -50,7 +50,18 @@ Base URL: `https://api.aredl.net/v2/api`. The endpoints below are public and nee
 | `/aredl/levels/{level_id}` | Publisher, verification, packs | 1 per level |
 | `/aredl/levels/{level_id}/creators` | Creators | 1 per level |
 
-Measured coverage, out of 1,715 levels:
+### Pointercrate
+
+Base URL: `https://pointercrate.com/api`. Public, no key. Used only for player completions, which are combined with AREDL's.
+
+| Endpoint | Gives | Requests |
+|---|---|---|
+| `/v2/demons/listed/` | In-game level ID of every ranked demon | 1 per 100 demons |
+| `/v1/players/{id}/` | A player's records and verifications | 1 per player |
+
+### Coverage
+
+Measured on AREDL, out of 1,715 levels:
 
 | Field | Levels |
 |---|---|
@@ -64,7 +75,7 @@ Measured coverage, out of 1,715 levels:
 
 A script saves the data to a JSON file that ships with the site. This keeps the game fast, keeps it working if AREDL is down, and avoids loading their server.
 
-- **v1** uses only the first three endpoints, so a refresh is 3 requests.
+- **v1** uses AREDL's first three endpoints, plus player completions from both sites, so a refresh is about 21 requests for 5 players.
 - **People categories (v2)** need the per-level endpoints. At 1 request per second, fetching details for every level takes about 29 minutes, and creators would take the same again. Do this once, then fetch only new levels daily and re-check old ones on a slow rotation.
 - The script refuses to replace a good snapshot if the new one fails validation or has lost more than 5% of its levels.
 
@@ -86,6 +97,7 @@ interface Level {
   nlwTier: string | null;
   songId: number | null;
   records: number | null;  // accepted records, not counting verifications
+  completedBy: string[];   // chosen players, from AREDL and Pointercrate
   publisher?: string;      // v2
   creators?: string[];     // v2
   verifier?: string;       // v2
@@ -130,9 +142,10 @@ interface Category {
 | Records | Under 25, 100+, 250+, 500+ | v1 |
 | NLW tier | 8 categories; small neighbouring tiers are merged, such as Extreme / Insane | v1 |
 | Name | One word, starts with S, 5 characters or fewer, contains a digit | v1 |
+| Player | Completed by Zoink, wPopoff, Trick, Doggie or Zeronium | v1 |
 | People | Published, created or verified by a named person | v2 |
 
-A category needs at least 40 matching levels to be used. v1 has **73 usable categories**.
+A category needs at least 40 matching levels to be used. v1 has **78 usable categories**.
 
 ## 5. Grid generator
 
@@ -174,7 +187,7 @@ In 3,000 boards, the most common category (Wave) was on 26% and the rarest were 
 ```
 gd-guessing-game/
   scripts/
-    fetch-aredl.ts        download, validate, write snapshot
+    fetch-data.ts         download, validate, write snapshot
     make-daily.ts         v2: write upcoming daily boards
   public/data/
     levels.json           snapshot

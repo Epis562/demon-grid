@@ -26,7 +26,7 @@ export interface AredlRecordCount {
   records: number;
 }
 
-const levelKey = (l: { level_id: number; two_player: boolean }) =>
+export const levelKey = (l: { level_id: number; two_player: boolean }) =>
   l.two_player ? `${l.level_id}_2p` : String(l.level_id);
 
 export function convertAredl(
@@ -55,13 +55,14 @@ export function convertAredl(
     nlwTier: l.nlw_tier ?? null,
     songId: l.song ?? null,
     records: recordCounts.get(levelKey(l)) ?? null,
+    completedBy: [],
   }));
 
   levels.sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
   return { generatedAt, tags, levels };
 }
 
-const MAX_SHRINK = 0.05;
+export const MAX_SHRINK = 0.05;
 
 /** Returns the reasons a new snapshot must not replace the previous one. */
 export function findProblems(next: Snapshot, previous?: Snapshot): string[] {

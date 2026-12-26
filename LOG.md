@@ -9,6 +9,21 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - On touch devices the game now scrolls inside a fixed page, so the browser's address bar doesn't slide away and resize the layout.
 - Hover effects now need a mouse. On phones, the last square tapped stayed highlighted.
 
+### Player category research
+- Compared completions on Pointercrate and AREDL for the top players. Accounts can be matched by the record videos they share on the same level, which also finds renamed players, such as Laysah (Laser on AREDL) and Cookie (notTheGolden).
+- Pointercrate also has records below its top 150. Using both sites for every level beats using Pointercrate for the top 150 only: wPopoff goes from 69 main-list levels to 127, and kloone from 62 to 145.
+- wPopoff and Doggie only have their verifications on AREDL (3 and 9 levels), so Pointercrate supplies nearly all of their completions.
+- 23 of Pointercrate's top 150 are unrated and aren't on AREDL's main list, so the game can't use them.
+- Neither API lists a GRIEF completion by Zoink today.
+
+### Player categories
+- Added "Completed by" categories for Zoink (200 levels), wPopoff (127), Trick (129), Doggie (105) and Zeronium (1,055), chosen because they are well known. There are now 78 categories.
+- Completions and verifications from AREDL and Pointercrate are combined for every level. The snapshot stores them in `completedBy`, and account IDs are in `src/data/players.ts`.
+- Kept Zeronium despite his 1,055 levels. Long is larger (about 1,190), and over 3,000 boards he appears on 5.5% and doesn't change the typical hardest square (15 answers). His squares are easier, with about 100 answers against 43 for the other players.
+- Left the Player group at the default weight of 1. About 27% of boards have a player, and each player is on 4% to 7%. A weight of 2 would raise that to 44% of boards.
+- Renamed `scripts/fetch-aredl.ts` to `fetch-data.ts`, because it now calls Pointercrate too. It refuses to save if a player loses all, or over 5%, of their completions.
+- Refreshed the level data. No levels were added, and 44 changed position.
+
 ## 2026-12-25
 
 ### Playtest feedback and research

@@ -15,6 +15,8 @@ export interface Level {
   songId: number | null;
   /** Accepted AREDL records, not counting verifications. */
   records: number | null;
+  /** IDs of the players in players.ts who have completed or verified it, on AREDL or Pointercrate. */
+  completedBy: string[];
 }
 
 export interface Tag {

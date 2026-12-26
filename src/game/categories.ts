@@ -1,3 +1,4 @@
+import { PLAYERS } from '../data/players.ts';
 import type { Level, Snapshot } from '../data/types.ts';
 
 export interface Category {
@@ -120,6 +121,16 @@ function nameCategories(): Category[] {
   ];
 }
 
+function playerCategories(): Category[] {
+  return PLAYERS.map(({ id, name }) => ({
+    id: `player-${id}`,
+    label: `Completed by ${name}`,
+    description: `${name} has a completion or verification listed on AREDL or Pointercrate.`,
+    group: 'Player',
+    matches: (level) => level.completedBy.includes(id),
+  }));
+}
+
 /** Every category with enough main-list levels to be used on a board. */
 export function buildCategories(snapshot: Snapshot): PlayableCategory[] {
   const levels = snapshot.levels.filter((l) => !l.legacy);
@@ -130,6 +141,7 @@ export function buildCategories(snapshot: Snapshot): PlayableCategory[] {
     ...recordCategories(),
     ...nlwCategories(),
     ...nameCategories(),
+    ...playerCategories(),
   ]
     .map((c) => ({ ...c, levelIds: new Set(levels.filter((l) => c.matches(l)).map((l) => l.id)) }))
     .filter((c) => c.levelIds.size >= MIN_LEVELS);
