@@ -8,6 +8,7 @@ export function Ground({ game, children }: { game: Game; children: ReactNode }) 
   const last = game.guesses.at(-1);
   return (
     <footer className="ground" style={{ '--progress': used / MAX_GUESSES } as CSSProperties}>
+      <span className="embers" />
       <span className="runner">
         {/* A new key replays the animation. */}
         <img key={used} className={last ? (last.correct ? 'jump' : 'bump') : undefined} src={cube} alt="" />

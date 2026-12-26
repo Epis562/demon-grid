@@ -558,6 +558,29 @@ main {
   pointer-events: none;
 }
 
+/* Two layers of embers, fading out as they rise. Each image repeats every 480px. */
+.embers {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 calc(100% + var(--edge));
+  height: 30rem;
+  overflow: clip;
+  mask-image: linear-gradient(transparent, #000 60%);
+  pointer-events: none;
+}
+
+.embers::before,
+.embers::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1rem -480px;
+  background: url('./images/embers-far.svg') top center;
+}
+
+.embers::after {
+  background-image: url('./images/embers-near.svg');
+}
+
 .runner {
   --size: 3rem;
   position: absolute;
@@ -573,6 +596,18 @@ main {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .embers::before {
+    animation:
+      rise 25s linear infinite,
+      sway 7s ease-in-out infinite alternate;
+  }
+
+  .embers::after {
+    animation:
+      rise 17s linear infinite,
+      sway 5s ease-in-out infinite alternate-reverse;
+  }
+
   .runner {
     transition: translate 0.6s linear;
   }
@@ -587,6 +622,21 @@ main {
 
   .square.solved {
     animation: land 0.25s ease-out;
+  }
+}
+
+@keyframes rise {
+  to {
+    translate: 0 -480px;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(-0.75rem);
+  }
+  to {
+    transform: translateX(0.75rem);
   }
 }
 

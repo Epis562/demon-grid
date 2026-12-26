@@ -2,6 +2,10 @@
 
 What has been done on the game, newest day first. Within a day, entries are in the order they happened. Simulation figures were correct when written and change with the data and settings.
 
+## 2026-12-26
+
+- Animated the background embers. They rise from the ground in two layers at different speeds and fade out behind the board. They stay still for people who ask their device for reduced motion.
+
 ## 2026-12-25
 
 ### Playtest feedback and research
