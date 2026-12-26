@@ -44,7 +44,10 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Over 6,000 boards: under 50 is on 5.9%, 250+ on 12.8%, 500+ on 8.4% and 1000+ on 2.5%. There are still 79 categories.
 - Links and saved games that use the old under 25 or 100+ categories no longer open.
 - Removed the position block again. With 743 levels to choose from it's no longer needed, and it made the category too easy: all of the current top 20 have under 50 records, so those popular levels answered most squares.
-- Over 10,000 boards, under 50 went from 5.3% to 6.5% of boards. Its squares that a top 20 level can answer went from 77% to 73%, and boards where that works for all three of its squares went from 48% to 39%. So the problem is smaller but not gone.
+- Over 10,000 boards, under 50 went from 5.3% to 6.5% of boards. Its squares that a top 20 level can answer went from 77% to 73%, and boards where that works for all three of its squares went from 48% to 39%. So the problem is smaller but not gone. Left as it is for now.
+
+### v1 done
+- Marked v1 as done after more than 20 playtest games, and tagged it `v1`. Testing on a real phone, Safari and Firefox moves to v2.
 
 ## 2026-12-25
 

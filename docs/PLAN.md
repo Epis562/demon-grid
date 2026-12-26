@@ -6,7 +6,7 @@ This file covers the current design and what is left to build. `LOG.md` has the 
 
 ## 1. Where it stands
 
-**v1 is built and being playtested.** It has:
+**v1 is done** (2026-12-26, tagged `v1`), after more than 20 playtest games. v2, the public launch, is next. v1 has:
 
 - unlimited random boards that can be shared by link
 - 79 categories, and a generator that only accepts fair boards
@@ -49,20 +49,19 @@ The limits and weights are at the top of `src/game/board.ts`. Use the smallest s
 
 ## 3. What's left
 
-### Finish v1
-1. **Playtest:** over 20 boards played. Keep adjusting the categories and limits as problems come up. If the boards aren't fun, fix that before starting v2.
-2. **Test on more browsers:** a real phone, Safari and Firefox.
-
 ### v2: public launch
-3. **Daily boards**, with a streak counter and sharing. See section 4.
-4. **Automatic data refresh:** a scheduled GitHub Action that runs the snapshot script and redeploys.
-5. **People categories:** published or created by a named person. First check that enough people have 40 levels. "Verified by" was checked and mostly won't work.
-6. **Permission and credit:** ask AREDL and Pointercrate whether this use of their data is fine. The page footer already credits both.
-7. **Hosting** on any static host, over https, which the copy buttons need. Before making the repository public, delete and recreate it, because GitHub still holds old commits with a personal address.
+1. **Daily boards**, with a streak counter and sharing. See section 4.
+2. **Automatic data refresh:** a scheduled GitHub Action that runs the snapshot script and redeploys.
+3. **People categories:** published or created by a named person. First check that enough people have 40 levels. "Verified by" was checked and mostly won't work.
+4. **Permission and credit:** ask AREDL and Pointercrate whether this use of their data is fine. The page footer already credits both.
+5. **Hosting** on any static host, over https, which the copy buttons need. Before making the repository public, delete and recreate it, because GitHub still holds old commits with a personal address.
+6. **Test on more browsers:** a real phone, Safari and Firefox.
 
 ### v3: after launch
-8. **Rarity score** for daily boards. See section 5.
-9. **Level thumbnails** on solved squares, and other data sources.
+7. **Rarity score** for daily boards. See section 5.
+8. **Level thumbnails** on solved squares, and other data sources.
+
+Keep adjusting the categories and limits in `src/game/` as playtesting turns up problems.
 
 ## 4. Daily boards (v2)
 
