@@ -62,6 +62,27 @@ body {
   flex-direction: column;
 }
 
+/* On phones and tablets the game scrolls inside a page that can't, which stops
+   the browser from hiding its address bar and resizing everything. */
+@media (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: none;
+  }
+
+  #root > * {
+    flex-shrink: 0;
+  }
+}
+
 h1,
 h2,
 p,
@@ -134,9 +155,11 @@ a {
   line-height: 1.1;
 }
 
-.button:hover {
-  --face: #f7c51c;
-  --low: #e0b000;
+@media (hover: hover) {
+  .button:hover {
+    --face: #f7c51c;
+    --low: #e0b000;
+  }
 }
 
 .button:active {
@@ -152,9 +175,11 @@ a {
   font-weight: 700;
 }
 
-.button.quiet:hover {
-  --face: #6c4f55;
-  --low: #5e4349;
+@media (hover: hover) {
+  .button.quiet:hover {
+    --face: #6c4f55;
+    --low: #5e4349;
+  }
 }
 
 .button.danger {
@@ -165,9 +190,11 @@ a {
   color: #fff;
 }
 
-.button.danger:hover {
-  --face: #e23a43;
-  --low: #cf2832;
+@media (hover: hover) {
+  .button.danger:hover {
+    --face: #e23a43;
+    --low: #cf2832;
+  }
 }
 
 /* A raised frame, lit from the top left, standing on a thick base. The outline goes around both. */
@@ -363,8 +390,10 @@ main {
   background: #2f0e15e6;
 }
 
-.board th:has(.category:hover) {
-  background: var(--stone);
+@media (hover: hover) {
+  .board th:has(.category:hover) {
+    background: var(--stone);
+  }
 }
 
 .board thead th {
@@ -441,13 +470,17 @@ main {
   color: #8a686e;
 }
 
-.square:not([aria-disabled]):hover {
-  --face: #5a4045;
-  --low: #4c3539;
+@media (hover: hover) {
+  .square:not([aria-disabled]):hover {
+    --face: #5a4045;
+    --low: #4c3539;
+  }
 }
 
-.square.open:hover::before {
-  color: var(--lit);
+@media (hover: hover) {
+  .square.open:hover::before {
+    color: var(--lit);
+  }
 }
 
 .square[aria-disabled] {
@@ -742,8 +775,10 @@ main {
   background: none;
 }
 
-.close:hover {
-  background: var(--stone);
+@media (hover: hover) {
+  .close:hover {
+    background: var(--stone);
+  }
 }
 
 .close svg {
@@ -835,8 +870,10 @@ main {
   cursor: pointer;
 }
 
-.results li:hover {
-  background: var(--stone);
+@media (hover: hover) {
+  .results li:hover {
+    background: var(--stone);
+  }
 }
 
 .results li[aria-selected='true'] {

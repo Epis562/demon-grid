@@ -13,7 +13,10 @@ interface Session {
 
 const linkedBoardId = () => location.hash.slice(1);
 
-const randomBoard = (categories: PlayableCategory[]) => generateBoard(categories, crypto.randomUUID());
+// Not crypto.randomUUID(), which is missing on plain http, such as when testing on a phone over Wi-Fi.
+const randomSeed = () => crypto.getRandomValues(new Uint32Array(4)).join('-');
+
+const randomBoard = (categories: PlayableCategory[]) => generateBoard(categories, randomSeed());
 
 const resume = (board: Board): Game => loadGame(board.id) ?? newGame(board);
 

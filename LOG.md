@@ -5,6 +5,9 @@ What has been done on the game, newest day first. Within a day, entries are in t
 ## 2026-12-26
 
 - Animated the background embers. They rise from the ground in two layers at different speeds and fade out behind the board. They stay still for people who ask their device for reduced motion.
+- Fixed a blank page when opening the game over plain http, such as on a phone over Wi-Fi. Creating a board used a browser function that only exists on https and localhost. The copy buttons still need https or localhost.
+- On touch devices the game now scrolls inside a fixed page, so the browser's address bar doesn't slide away and resize the layout.
+- Hover effects now need a mouse. On phones, the last square tapped stayed highlighted.
 
 ## 2026-12-25
 
