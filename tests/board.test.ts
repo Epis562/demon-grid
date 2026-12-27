@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardFromId, canBeFilled, generateBoard } from '../src/game/board.ts';
+import { boardFromId, canBeFilled, generateBoard, MIN_LEVELS } from '../src/game/board.ts';
 import { buildCategories, NLW_GROUPS } from '../src/game/categories.ts';
 import { snapshot } from './snapshot.ts';
 
@@ -8,11 +8,10 @@ const levels = new Map(snapshot.levels.map((l) => [l.id, l]));
 const exclusive = ['Version', 'Length', 'Position', 'Enjoyment', 'Records', 'NLW tier', 'Name'];
 
 describe('categories', () => {
-  it('have unique, link-safe IDs and at least 40 main-list levels', () => {
+  it('have unique, link-safe IDs and only main-list levels', () => {
     expect(new Set(categories.map((c) => c.id)).size).toBe(categories.length);
     for (const c of categories) {
       expect(c.id).toMatch(/^[a-z0-9.-]+$/);
-      expect(c.levelIds.size).toBeGreaterThanOrEqual(40);
       for (const id of c.levelIds) expect(levels.get(id)!.legacy).toBe(false);
     }
   });
@@ -39,6 +38,7 @@ describe('generateBoard', () => {
       const { rows, columns, answers } = generateBoard(categories, `seed-${i}`);
       const all = [...rows, ...columns];
       expect(new Set(all).size).toBe(6);
+      for (const c of all) expect(c.levelIds.size).toBeGreaterThanOrEqual(MIN_LEVELS);
       for (const c of all) expect(all.filter((o) => o.group === c.group).length).toBeLessThanOrEqual(2);
       rows.forEach((row, r) =>
         columns.forEach((column, c) => {
@@ -60,6 +60,38 @@ describe('generateBoard', () => {
   it('repeats for the same seed and varies between seeds', () => {
     expect(generateBoard(categories, 'a').id).toBe(generateBoard(categories, 'a').id);
     expect(new Set(Array.from({ length: 200 }, (_, i) => generateBoard(categories, `v${i}`).id)).size).toBe(200);
+  });
+});
+
+describe('a category that drops to 39 levels', () => {
+  const tagIds = new Set(categories.filter((c) => snapshot.tags.some((t) => t.name === c.label)).map((c) => c.id));
+  const seeds = Array.from({ length: 300 }, (_, i) => `small-${i}`);
+  const uses = (board: { id: string }, id: string) => board.id.split('_').includes(id);
+
+  const board = seeds
+    .map((seed) => generateBoard(categories, seed))
+    .find((b) => b.rows.some((c) => tagIds.has(c.id)))!;
+  const row = board.rows.findIndex((c) => tagIds.has(c.id));
+  const category = board.rows[row]!;
+
+  // Keeps nine answers in each of its squares, so the board can still be filled.
+  const answers = board.answers.slice(row * 3, row * 3 + 3).flatMap((cell) => [...cell].slice(0, 9));
+  const kept = new Set([...new Set([...answers, ...category.levelIds])].slice(0, MIN_LEVELS - 1));
+  const shrunk = buildCategories({
+    ...snapshot,
+    levels: snapshot.levels.map((l) =>
+      kept.has(l.id) ? l : { ...l, tags: l.tags.filter((t) => t !== category.label) },
+    ),
+  });
+
+  it('still opens from a link', () => {
+    expect(shrunk.find((c) => c.id === category.id)!.levelIds.size).toBe(39);
+    expect(boardFromId(shrunk, board.id)?.id).toBe(board.id);
+  });
+
+  it('is never used by the generator', () => {
+    expect(seeds.some((seed) => uses(generateBoard(categories, seed), category.id))).toBe(true);
+    expect(seeds.some((seed) => uses(generateBoard(shrunk, seed), category.id))).toBe(false);
   });
 });
 

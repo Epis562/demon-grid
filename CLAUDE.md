@@ -23,7 +23,7 @@ Run the tests and type check after changing code. Check interface changes in the
 
 - `scripts/fetch-data.ts`: the only code that calls AREDL and Pointercrate. The game reads the saved snapshot and never calls the APIs.
 - `src/data/`: our level format, plus conversion and validation of the two sites' data. `players.ts` lists the players with a category.
-- `src/game/`: categories, board generator, rules, search and saved games. No React here.
+- `src/game/`: categories, board generator, difficulty, rules, search and saved games. No React here.
 - `src/ui/`: React components and `styles.css`
 - `tests/`: the board, data and search tests use the real snapshot, so a data refresh can make them fail
 
@@ -34,12 +34,12 @@ Node runs the `.ts` files directly. Keep the `.ts` or `.tsx` extension in import
 - **Level IDs are strings.** AREDL lists some levels twice, as Solo and 2P entries with the same in-game ID. The 2P entry is `<id>_2p`.
 - **Missing data is `null` and must never match a category.**
 - **Category IDs appear in share links and saved games.** Renaming or removing one breaks them, so mention it when you do.
-- **A category needs at least 40 main-list levels** (`MIN_LEVELS` in `categories.ts`). Small ones can appear or disappear after a data refresh.
+- **The generator only draws categories with at least 40 main-list levels** (`MIN_LEVELS` in `board.ts`). `buildCategories` returns smaller ones too, so that old links keep working.
 - **Fairness rules and weights are at the top of `src/game/board.ts`.** A new group whose categories exclude or contain each other must be added to `NO_CROSSING`, and to `exclusive` in `tests/board.test.ts`.
 - **Measure balance changes.** A category's rarity depends on what it can pair with, not only its weight. Compare a few thousand boards before and after, using a throwaway script outside the project that imports `buildCategories` and `generateBoard`.
 
 ## Git
 
-- The GitHub repository is private. Commit or push only when the user asks.
+- The GitHub repository is public, so anything pushed can be read by anyone. Commit or push only when the user asks.
 - Commits must use the GitHub noreply address set in this clone's local git config. The global config has a personal address, so set the local one again in a new clone.
 - Don't put personal details, such as email addresses, in project files.

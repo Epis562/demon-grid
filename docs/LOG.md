@@ -2,6 +2,14 @@
 
 What has been done on the game, newest day first. Within a day, entries are in the order they happened. Simulation figures were correct when written and change with the data and settings.
 
+## 2026-12-27
+
+- **Small categories (roadmap step 4):** a shared link or saved game keeps working when one of its categories drops below 40 levels. The minimum moved from `categories.ts` to the generator in `board.ts`. New boards are unchanged: 3,000 seeds gave the same boards before and after.
+- **Difficulty (roadmap step 5):** added `src/game/difficulty.ts`, which rates a board Easy, Medium or Hard by the well-known answers in its hardest square. Over 3,000 random boards, 28% are Easy, 28% Medium and 44% Hard, so daily boards can be found for every difficulty.
+- Decided to make the GitHub repository public when it is recreated, instead of at launch. Backed up the full local history, including `v1`, outside the project first.
+- Added the AGPL-3.0 licence (version 3 only). It covers the code, not the level data from AREDL and Pointercrate.
+- Searched the files and full history for secrets and personal details, and found none. Recreated `Epis562/demon-grid` as a public repository with the clean history (roadmap step 3).
+
 ## 2026-12-26
 
 - Animated the background embers. They rise from the ground in two layers at different speeds and fade out behind the board. They stay still for people who ask their device for reduced motion.

@@ -35,18 +35,18 @@ Do this first, because the 2-week wait starts here.
 
 **Done when** you own the domain.
 
-### [ ] 3. Recreate the GitHub repository
-GitHub still holds old commits with a personal address. The local history is clean: all commits use the noreply address. Do this before step 11, because recreating the repository also deletes its secrets.
+### [x] 3. Recreate the GitHub repository
+GitHub still held old commits with a personal address. The local history is clean: all commits use the noreply address. Do this before step 11, because recreating the repository also deletes its secrets.
 - Make a full backup copy of the local repository, including the `v1` tag.
 - **You:** delete `Epis562/demon-grid` on GitHub. This can't be undone, so check the backup first.
-- Create it again with the same name, still private. Push `main` and `v1`.
+- Create it again with the same name, this time public. Push `main` and `v1`.
 - Check that the new repository has no old commits and that the noreply address is still set locally.
 
-**Done when** the new private repository has the full clean history.
+**Done when** the new public repository has the full clean history.
 
-### [ ] 4. Make boards survive automatic refreshes
+### [x] 4. Make boards survive automatic refreshes
 Once data refreshes daily, categories and levels change without anyone watching.
-- `categories.ts`: keep every category, and apply the 40-level minimum only when generating a board. Today, a shared link stops working as soon as one of its categories drops to 39 levels.
+- `categories.ts`: keep every category, and apply the 40-level minimum only when generating a board. Before this, a shared link stopped working as soon as one of its categories drops to 39 levels.
 - `board.ts`: `boardFromId` accepts those smaller categories if the board can still be filled.
 - Tests: a link with a 39-level category opens, and the generator never uses that category.
 
@@ -54,7 +54,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 ## Daily boards
 
-### [ ] 5. Measure difficulty
+### [x] 5. Measure difficulty
 - New `src/game/difficulty.ts`. It finds the square with the fewest well-known answers and returns Easy, Medium or Hard. The limits are in `PLAN.md` section 4.
 - Keep the limits together at the top of the file, because the test week will probably change them.
 - Tests: boards on each side of both limits.
@@ -160,10 +160,10 @@ Once data refreshes daily, categories and levels change without anyone watching.
 **Done when** a link pasted in Discord shows the picture.
 
 ### [ ] 18. Prepare the code for the public
-- Add the AGPL-3.0 licence, and set it in `package.json`. State that it covers the code, not the level data from AREDL and Pointercrate.
+- Already done on 2026-12-27: the AGPL-3.0 licence, and a first search for secrets and personal details.
 - Update the README: a link to the game, a picture, and how to run it.
-- Search the files and the full history for secrets and personal details.
-- Update `CLAUDE.md` for the public repository, the `data` branch and the new commands.
+- Search the files and the full history again for secrets and personal details.
+- Update `CLAUDE.md` for the `data` branch and the new commands.
 
 **Done when** the search finds nothing and you have read the README as a stranger would.
 

@@ -13,6 +13,8 @@ export interface Board {
   answers: ReadonlySet<string>[];
 }
 
+/** Smaller categories are never drawn, but links that already use them still open. */
+export const MIN_LEVELS = 40;
 const MIN_ANSWERS = 10;
 const MAX_ANSWERS = 300;
 const MAX_PER_GROUP = 2;
@@ -108,8 +110,9 @@ function pickCategories(categories: PlayableCategory[], random: () => number): P
 /** Generates a fair board. The same seed and level data always give the same board. */
 export function generateBoard(categories: PlayableCategory[], seed: string): Board {
   const random = createRandom(seed);
+  const largeEnough = categories.filter((c) => c.levelIds.size >= MIN_LEVELS);
   for (let i = 0; i < MAX_TRIES; i++) {
-    const picked = pickCategories(categories, random);
+    const picked = pickCategories(largeEnough, random);
     const board = createBoard(picked.slice(0, SIZE), picked.slice(SIZE));
     if (isFairBoard(board)) return board;
   }
@@ -118,7 +121,7 @@ export function generateBoard(categories: PlayableCategory[], seed: string): Boa
 
 /**
  * Rebuilds a board from its ID, or returns null if it can't be played.
- * Fairness limits aren't applied, so old links keep working when the list moves slightly.
+ * Neither fairness limits nor MIN_LEVELS are applied, so old links keep working when the list moves slightly.
  */
 export function boardFromId(categories: PlayableCategory[], id: string): Board | null {
   const byId = new Map(categories.map((c) => [c.id, c]));

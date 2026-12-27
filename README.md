@@ -18,3 +18,7 @@ Needs Node 24 or newer.
 - `docs/ROADMAP.md`: the steps left until v3
 
 Level data comes from [AREDL](https://aredl.net/). Player completions also come from [Pointercrate](https://pointercrate.com/).
+
+## Licence
+
+The code is licensed under the [GNU AGPL, version 3](LICENSE). The licence doesn't cover the level data in `public/data/`, which comes from AREDL and Pointercrate.

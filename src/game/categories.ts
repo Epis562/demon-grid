@@ -10,12 +10,10 @@ export interface Category {
   matches(level: Level): boolean;
 }
 
-/** A category that has enough levels to be used, with the IDs of those levels. */
+/** A category with the IDs of its main-list levels. */
 export interface PlayableCategory extends Category {
   levelIds: ReadonlySet<string>;
 }
-
-const MIN_LEVELS = 40;
 
 const slug = (text: string) =>
   text.toLowerCase().replaceAll('+', '-plus').replace(/[^a-z0-9.]+/g, '-');
@@ -136,7 +134,7 @@ function playerCategories(): Category[] {
   }));
 }
 
-/** Every category with enough main-list levels to be used on a board. */
+/** Every category, whatever its size. The generator skips small ones, but old links may still use them. */
 export function buildCategories(snapshot: Snapshot): PlayableCategory[] {
   const levels = snapshot.levels.filter((l) => !l.legacy);
   return [
@@ -147,7 +145,5 @@ export function buildCategories(snapshot: Snapshot): PlayableCategory[] {
     ...nlwCategories(),
     ...nameCategories(),
     ...playerCategories(),
-  ]
-    .map((c) => ({ ...c, levelIds: new Set(levels.filter((l) => c.matches(l)).map((l) => l.id)) }))
-    .filter((c) => c.levelIds.size >= MIN_LEVELS);
+  ].map((c) => ({ ...c, levelIds: new Set(levels.filter((l) => c.matches(l)).map((l) => l.id)) }));
 }

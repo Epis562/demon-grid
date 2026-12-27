@@ -38,7 +38,7 @@ It isn't hosted yet.
 
 ### Boards
 
-A category needs at least 40 levels. The generator picks six by weight and accepts the board only if:
+The generator only uses categories with at least 40 levels. Shared links and saved games still open if one of theirs drops below that. The generator picks six by weight and accepts the board only if:
 
 - no group appears more than twice
 - no row crosses a column that excludes, contains or nearly repeats it
@@ -59,7 +59,7 @@ Decisions for the launch:
 | Question | Answer |
 |---|---|
 | Hosting | Cloudflare, on our own domain. v3's server and database can run there too |
-| Repository | Public at launch, under AGPL-3.0. It must be deleted and recreated first, because GitHub still holds old commits with a personal address |
+| Repository | Public, under AGPL-3.0. Recreated on 2026-12-27 to remove old commits with a personal address |
 | Data refresh | Every day, by a GitHub Action that saves to a separate `data` branch |
 | Permission | Ask AREDL and Pointercrate. Launch on a yes, or after 2 weeks without an answer |
 | Analytics | Cloudflare Web Analytics, which uses no cookies |
