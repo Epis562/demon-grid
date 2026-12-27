@@ -6,7 +6,8 @@ An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demo
 
 - **`docs/LOG.md`: update it whenever we do something on the game, in the same turn.** This covers code, data, balance changes, decisions and research findings. Add to today's date, creating the heading at the top if needed. Say what changed and why, in a line or two each. Leave out questions that led nowhere and work unrelated to the game.
 - **`docs/IDEAS.md`:** the user's list of ideas, which you may edit. Add ideas we come up with, and remove those that are built or dropped. Keep the user's own wording.
-- **`docs/PLAN.md`:** the design and build order. Correct it when the game stops matching it.
+- **`docs/PLAN.md`:** the design. Correct it when the game stops matching it.
+- **`docs/ROADMAP.md`:** the steps left until v3, in build order. Tick off finished steps, and correct later ones when plans change.
 
 ## Commands
 

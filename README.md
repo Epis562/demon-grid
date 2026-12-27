@@ -14,6 +14,7 @@ Needs Node 24 or newer.
 
 - `src/game/categories.ts`: the categories
 - `src/game/board.ts`: the fairness rules and category weights
-- `docs/PLAN.md`: the design and what comes next
+- `docs/PLAN.md`: the design
+- `docs/ROADMAP.md`: the steps left until v3
 
 Level data comes from [AREDL](https://aredl.net/). Player completions also come from [Pointercrate](https://pointercrate.com/).

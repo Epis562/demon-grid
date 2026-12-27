@@ -49,6 +49,17 @@ What has been done on the game, newest day first. Within a day, entries are in t
 ### v1 done
 - Marked v1 as done after more than 20 playtest games, and tagged it `v1`. Testing on a real phone, Safari and Firefox moves to v2.
 
+### Roadmap to v3
+- Added `ROADMAP.md` with the 30 steps left until v3. `PLAN.md` keeps the design, with the new decisions added.
+- **v2:** daily boards that get harder through the week, streaks for finishing, playable past days, stats, a daily automatic refresh saved to a `data` branch, and hosting on Cloudflare with our own domain. The repository becomes public at launch under AGPL-3.0.
+- **v3:** rarity score, custom mode and thumbnails, released together. PvP and easier demons wait until after v3.
+- Dropped the publisher and creator categories. Looked up the 12 most frequent publishers in a sample of 100 levels, and the 10 most frequent creators in a sample of 40. The most anyone had was 7 published and 33 created (Realvet). 14 of those 40 levels list no creators.
+- Tried a difficulty measure: the fewest well-known answers in any square, where well known means top 100 or 250+ records (416 levels). Over 10,000 boards the median is 3, 34% have 5 or more in every square, and about 13% have a square with none.
+- Simulated 2,800 daily boards with the weekly difficulty and the 3-day category rule. Every day got a board, usually within 3 tries. The typical smallest square has about 20 answers on easy days, 15 on medium and 12 on hard.
+- Position ranges for custom mode work down to the top 100, where 17 categories have 40 levels.
+- Level Thumbnails has a picture for all 50 levels checked. The smallest size is 59 to 277 KB, so we would shrink them ourselves.
+- Pointercrate's API docs don't mention usage terms.
+
 ## 2026-12-25
 
 ### Playtest feedback and research
