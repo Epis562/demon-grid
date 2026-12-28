@@ -64,16 +64,16 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 **Done when** any board can be given a difficulty.
 
-### [ ] 6. Generate daily boards
-- New `src/game/daily.ts`: turns a date into a board number and back, says which difficulty a date has, and checks a daily file.
-- New `scripts/daily.ts`, run with `npm run daily`. It writes `public/data/daily/<date>.json` until the next 7 days are ready.
-- Each file holds the number, date, difficulty, the six categories (ID, label, description and group) and the valid level IDs of each square. A file is about 7 KB, and 20 KB at most.
+### [x] 6. Generate daily boards
+- New `src/game/daily.ts`: turns a date into a board number and back, says which difficulty a date has, and checks a daily file. `src/game/dailyPlanner.ts` picks the boards.
+- New `scripts/daily.ts`, run with `npm run daily`. It writes `public/data/daily/<date>.json` until the next 7 days are ready, and today's if it's missing.
+- Each file holds the number, date, difficulty, the six categories (ID, label, description and group) and the valid level IDs of each square. A file is about 8 KB, and 22 KB at most.
 - **New levels:** on each run, answers are worked out again for days that haven't started. This way a level added this week counts on next week's board. If a board is no longer fair or no longer matches its difficulty, it is replaced.
 - Files for today and past days are never changed.
 - Add `public/data/daily/` to `.gitignore` on `main`. The real files live on the `data` branch (step 12).
 - Tests: 60 days in a row follow the difficulty and 3-day category rules, and running it twice never changes today's file.
 
-**Done when** `npm run daily` creates 7 valid boards.
+**Done when** `npm run daily` creates 7 valid boards after today's.
 
 ### [ ] 7. Daily rules and saved results
 - Save dailies separately from random boards. The current list keeps only the last 20 games, which would delete old results.
@@ -171,6 +171,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 **Done when** the search finds nothing and you have read the README as a stranger would.
 
 ### [ ] 19. Test week
+- Just before it starts, set `FIRST_DAY` in `src/game/daily.ts` to its first day and delete all earlier daily files, including those on the `data` branch. Never change it after that.
 - **You:** send the real address to a few players and ask them to play every day for a week. That covers all three difficulties.
 - Compare their scores with each day's difficulty, and change the limits from step 5 if needed.
 - Fix what they find. Restart the week only if the streaks or the day change were broken.
@@ -180,7 +181,6 @@ Once data refreshes daily, categories and levels change without anyone watching.
 ### [ ] 20. Launch
 - Check that step 1 allows it.
 - Set the version to 2.0.0 and tag it `v2`.
-- **You:** make the repository public.
 - Draft the posts for Reddit, Discord and X or Bluesky, with a picture of a finished board. Check r/geometrydash's rules on self-promotion, and ask Discord moderators first.
 - **You:** post them.
 - For the first week, check the job, the analytics and the form every day.

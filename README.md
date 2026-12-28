@@ -11,6 +11,7 @@ Needs Node 24 or newer.
 | `npm test` | Runs the tests |
 | `npm run build` | Type-checks and builds the site into `dist/` |
 | `npm run fetch-data` | Refreshes `public/data/levels.json` from AREDL and Pointercrate |
+| `npm run daily` | Creates the daily boards for today and the next 7 days |
 
 - `src/game/categories.ts`: the categories
 - `src/game/board.ts`: the fairness rules and category weights

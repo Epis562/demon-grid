@@ -2,6 +2,14 @@
 
 What has been done on the game, newest day first. Within a day, entries are in the order they happened. Simulation figures were correct when written and change with the data and settings.
 
+## 2026-12-29
+
+- **Daily boards (roadmap step 6):** `npm run daily` creates today's board and the next 7, each saved with its categories and answers. Boards for later days get fresh answers on every run and are replaced if they break a rule. Today's and past boards never change, and a damaged one stops the run.
+- A replaced board also avoids the categories of the 3 days after it, so replacing one never forces the next ones to change.
+- Simulated 729 days: every day got a board, and none repeated. Compared with random boards, the 3-day rule makes common categories a little rarer (Wave 25% to 19%, 2.2 28% to 18%) and players more common (26% to 36% of boards). Left as it is. A file is typically 8 KB and at most 22 KB.
+- The hardest square typically has 20 answers on Easy days, 14 on Medium and 12 on Hard.
+- Board #1 is provisionally 2026-12-28. It will be reset to the first day of the test week.
+
 ## 2026-12-28
 
 - **Permission (roadmap step 1):** asked AREDL and Pointercrate whether the game may use their data. Pointercrate said yes. AREDL hasn't answered yet, and Level Thumbnails hasn't been asked.

@@ -16,6 +16,7 @@ An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demo
 - `npm run typecheck`: check types
 - `npm run build`: check types and build into `dist/`
 - `npm run fetch-data`: refresh `public/data/levels.json` from AREDL and Pointercrate
+- `npm run daily`: create the daily boards for today and the next 7 days in `public/data/daily/`, which git ignores
 
 Run the tests and type check after changing code. Check interface changes in the browser at desktop and phone width.
 
@@ -23,7 +24,7 @@ Run the tests and type check after changing code. Check interface changes in the
 
 - `scripts/fetch-data.ts`: the only code that calls AREDL and Pointercrate. The game reads the saved snapshot and never calls the APIs.
 - `src/data/`: our level format, plus conversion and validation of the two sites' data. `players.ts` lists the players with a category.
-- `src/game/`: categories, board generator, difficulty, rules, search and saved games. No React here.
+- `src/game/`: categories, board generator, difficulty, daily boards, rules, search and saved games. No React here.
 - `src/ui/`: React components and `styles.css`
 - `tests/`: the board, data and search tests use the real snapshot, so a data refresh can make them fail
 
@@ -36,6 +37,7 @@ Node runs the `.ts` files directly. Keep the `.ts` or `.tsx` extension in import
 - **Category IDs appear in share links and saved games.** Renaming or removing one breaks them, so mention it when you do.
 - **The generator only draws categories with at least 40 main-list levels** (`MIN_LEVELS` in `board.ts`). `buildCategories` returns smaller ones too, so that old links keep working.
 - **Fairness rules and weights are at the top of `src/game/board.ts`.** A new group whose categories exclude or contain each other must be added to `NO_CROSSING`, and to `exclusive` in `tests/board.test.ts`.
+- **A daily board must never change once its day has started (00:00 UTC).** `FIRST_DAY` in `daily.ts` sets the numbering. It's provisional until the test week, then fixed.
 - **Measure balance changes.** A category's rarity depends on what it can pair with, not only its weight. Compare a few thousand boards before and after, using a throwaway script outside the project that imports `buildCategories` and `generateBoard`.
 
 ## Git
