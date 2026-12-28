@@ -24,6 +24,9 @@ Do this first, because the 2-week wait starts here.
 - Draft one message each for AREDL, Pointercrate and Level Thumbnails. Say what the game is, which data it uses, how often it asks for it (about 21 requests a day), and how they are credited.
 - Ask Level Thumbnails whether we may keep small copies of their pictures. It is only needed for v3, but asking now avoids a wait later.
 - **You:** send them, and note the date in `LOG.md`.
+- Pointercrate: asked, and said yes (2026-12-28).
+- AREDL: asked by 2026-12-28, waiting for an answer.
+- Level Thumbnails: not asked yet.
 
 **If AREDL or Pointercrate says no:** stop and rethink before going further. **If they don't answer:** the launch can go ahead after 2 weeks.
 

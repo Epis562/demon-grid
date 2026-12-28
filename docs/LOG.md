@@ -2,6 +2,10 @@
 
 What has been done on the game, newest day first. Within a day, entries are in the order they happened. Simulation figures were correct when written and change with the data and settings.
 
+## 2026-12-28
+
+- **Permission (roadmap step 1):** asked AREDL and Pointercrate whether the game may use their data. Pointercrate said yes. AREDL hasn't answered yet, and Level Thumbnails hasn't been asked.
+
 ## 2026-12-27
 
 - **Small categories (roadmap step 4):** a shared link or saved game keeps working when one of its categories drops below 40 levels. The minimum moved from `categories.ts` to the generator in `board.ts`. New boards are unchanged: 3,000 seeds gave the same boards before and after.

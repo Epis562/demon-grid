@@ -61,7 +61,7 @@ Decisions for the launch:
 | Hosting | Cloudflare, on our own domain. v3's server and database can run there too |
 | Repository | Public, under AGPL-3.0. Recreated on 2026-12-27 to remove old commits with a personal address |
 | Data refresh | Every day, by a GitHub Action that saves to a separate `data` branch |
-| Permission | Ask AREDL and Pointercrate. Launch on a yes, or after 2 weeks without an answer |
+| Permission | Pointercrate said yes on 2026-12-28. AREDL has been asked. Launch on its yes, or after 2 weeks without an answer |
 | Analytics | Cloudflare Web Analytics, which uses no cookies |
 | Feedback | A form linked in the footer |
 | People categories | Dropped. No publisher or creator checked has 40 levels |
@@ -125,7 +125,7 @@ AREDL's base URL is `https://api.aredl.net/v2/api`. It limits how fast requests 
 
 | Risk | Response |
 |---|---|
-| AREDL or Pointercrate objects to this use of its data | No usage terms were found in AREDL's or Pointercrate's API docs. Ask both before launch |
+| AREDL objects to this use of its data | No usage terms were found in its API docs. It has been asked, and Pointercrate has already agreed |
 | An API changes | Only the snapshot script calls them, and the last good snapshot stays live |
 | Players dispute subjective tags such as "Learny" | AREDL's description is shown, and all answers are revealed at the end |
 | Too hard for casual players | Easy daily boards early in the week, and an Easy setting in custom mode. Later, an easier source |
