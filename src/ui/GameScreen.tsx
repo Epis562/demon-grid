@@ -3,7 +3,7 @@ import type { Level, Snapshot } from '../data/types.ts';
 import { CELL_COUNT, SIZE } from '../game/board.ts';
 import type { PlayableCategory } from '../game/categories.ts';
 import { blockedReason, giveUp, guess, guessesLeft, outcome, score, shareText, solvedBy } from '../game/game.ts';
-import { createSearch } from '../game/search.ts';
+import { createSearch, levelsForBoard } from '../game/search.ts';
 import { AnswersDialog } from './AnswersDialog.tsx';
 import { Board } from './Board.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
@@ -27,7 +27,7 @@ export function GameScreen({ snapshot, categories }: Props) {
   const { board, game, badLink, setGame, startNew } = useGame(categories);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
 
-  const levels = useMemo(() => snapshot.levels.filter((l) => !l.legacy), [snapshot]);
+  const levels = useMemo(() => levelsForBoard(snapshot.levels, board.answers), [snapshot, board]);
   const search = useMemo(() => createSearch(levels), [levels]);
 
   const state = outcome(game);

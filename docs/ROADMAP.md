@@ -32,8 +32,8 @@ Do this first, because the 2-week wait starts here.
 
 **Done when** all three messages are sent.
 
-### [ ] 2. Get the domain
-- **You:** choose and buy the name. `demongrid.com`, `demongrid.app` and `demon-grid.com` were all unregistered on 2026-12-26. Buying it through Cloudflare saves a setup step.
+### [x] 2. Get the domain
+- **You:** choose and buy the name. Done: `demongrid.com`, bought through Cloudflare on 2026-12-29.
 - Don't share any other address for the game before launch. Saved games and streaks belong to the address, so moving loses them.
 
 **Done when** you own the domain.
@@ -75,7 +75,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 **Done when** `npm run daily` creates 7 valid boards after today's.
 
-### [ ] 7. Daily rules and saved results
+### [x] 7. Daily rules and saved results
 - Save dailies separately from random boards. The current list keeps only the last 20 games, which would delete old results.
 - Save whether each daily was finished on its day, because only those count for the streak and stats.
 - Work out the current streak, best streak, games played, average score and score chart from the saved results. An unfinished daily today doesn't break the streak until the day is over.
@@ -112,7 +112,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 ## Publishing
 
 ### [ ] 11. Set up Cloudflare
-- **You:** create the Cloudflare account, connect the domain, and create an API token that can only publish this site. Save it as a secret in the GitHub repository. Don't paste it in chat.
+- **You:** create an API token that can only publish this site. Save it as a secret in the GitHub repository. Don't paste it in chat.
 - Add `wrangler.jsonc`, which tells Cloudflare to serve `dist/`.
 - Publish once by hand and check https, both copy buttons and that new level data isn't kept back by caching.
 

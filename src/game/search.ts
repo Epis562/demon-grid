@@ -7,6 +7,13 @@ const normalize = (text: string) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '');
 
+/**
+ * The levels that can be guessed on a board: the main list, plus any answers that have moved to the legacy list
+ * since the board was made.
+ */
+export const levelsForBoard = (levels: Level[], answers: readonly ReadonlySet<string>[]): Level[] =>
+  levels.filter((level) => !level.legacy || answers.some((cell) => cell.has(level.id)));
+
 export type Search = (query: string) => Level[];
 
 const MIN_QUERY = 2;

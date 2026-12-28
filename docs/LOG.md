@@ -9,6 +9,11 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Simulated 729 days: every day got a board, and none repeated. Compared with random boards, the 3-day rule makes common categories a little rarer (Wave 25% to 19%, 2.2 28% to 18%) and players more common (26% to 36% of boards). Left as it is. A file is typically 8 KB and at most 22 KB.
 - The hardest square typically has 20 answers on Easy days, 14 on Medium and 12 on Hard.
 - Board #1 is provisionally 2026-12-28. It will be reset to the first day of the test week.
+- Bought `demongrid.com` through Cloudflare (roadmap step 2).
+- **Daily results (roadmap step 7):** dailies are saved by date, apart from random boards, and never dropped. The streak and stats are worked out from them, and only count boards finished on their day with at least one guess. Not on screen yet.
+- A finished daily is final, so a second tab that still shows it unfinished can't overwrite it.
+- Search and the answers list now include answers that moved to the legacy list after the board was made. An answer that AREDL deletes completely can't be shown, because its name is no longer in the data.
+- Saved games are checked more strictly, so a damaged one is dropped instead of breaking the page.
 
 ## 2026-12-28
 

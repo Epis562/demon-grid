@@ -24,7 +24,7 @@ Run the tests and type check after changing code. Check interface changes in the
 
 - `scripts/fetch-data.ts`: the only code that calls AREDL and Pointercrate. The game reads the saved snapshot and never calls the APIs.
 - `src/data/`: our level format, plus conversion and validation of the two sites' data. `players.ts` lists the players with a category.
-- `src/game/`: categories, board generator, difficulty, daily boards, rules, search and saved games. No React here.
+- `src/game/`: categories, board generator, difficulty, daily boards, rules, search, saved games, streaks and stats. No React here.
 - `src/ui/`: React components and `styles.css`
 - `tests/`: the board, data and search tests use the real snapshot, so a data refresh can make them fail
 

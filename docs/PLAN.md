@@ -58,7 +58,7 @@ Decisions for the launch:
 
 | Question | Answer |
 |---|---|
-| Hosting | Cloudflare, on our own domain. v3's server and database can run there too |
+| Hosting | Cloudflare, on `demongrid.com`. v3's server and database can run there too |
 | Repository | Public, under AGPL-3.0. Recreated on 2026-12-27 to remove old commits with a personal address |
 | Data refresh | Every day, by a GitHub Action that saves to a separate `data` branch |
 | Permission | Pointercrate said yes on 2026-12-28. AREDL has been asked. Launch on its yes, or after 2 weeks without an answer |
@@ -84,9 +84,9 @@ Keep adjusting the categories and limits in `src/game/` as playtesting turns up 
 | Thursday to Saturday | Medium | 3 to 5 |
 | Sunday | Hard | 0 to 2 |
 
-**Streak:** a board counts if it's finished before 00:00 UTC on its day, whatever the score. Giving up counts after at least one guess. Past boards can be played, but don't count.
+**Streak:** a board counts if it's finished before 00:00 UTC on its day, whatever the score. Giving up counts after at least one guess. Past boards can be played, but don't count. A finished result is final.
 
-**Stats:** current and best streak, games played, average score, and how often each score was reached.
+**Stats** use the same boards as the streak: current and best streak, games played, average score, and how often each score was reached.
 
 Answers are present in the browser, so a determined player can look them up. That is fine for a casual game. Public leaderboards would need guesses checked on a server.
 
