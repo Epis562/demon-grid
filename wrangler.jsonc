@@ -1,0 +1,12 @@
+// Tells Cloudflare to serve dist/ on the game's address. Publish with `npm run deploy`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "demon-grid",
+  "compatibility_date": "2026-12-29",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "demongrid.com", "custom_domain": true }],
+  // Saved games belong to one address, so the game must not be reachable on any other.
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false
+}

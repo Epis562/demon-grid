@@ -15,6 +15,7 @@ An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demo
 - `npm test`: run all tests (one file: `npx vitest run tests/board.test.ts`)
 - `npm run typecheck`: check types
 - `npm run build`: check types and build into `dist/`
+- `npm run deploy`: test, build and publish to `demongrid.com`, using `wrangler.jsonc`. This changes the live site, so run it only when the user asks
 - `npm run fetch-data`: refresh `public/data/levels.json` from AREDL and Pointercrate
 - `npm run daily`: create the daily boards for today and the next 7 days in `public/data/daily/`, which git ignores, and `index.json`, which lists them all
 

@@ -11,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc",
     "fetch-data": "node scripts/fetch-data.ts",
-    "daily": "node scripts/daily.ts"
+    "daily": "node scripts/daily.ts",
+    "deploy": "npm test && npm run build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/saira": "^6.0.0",
@@ -25,6 +26,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

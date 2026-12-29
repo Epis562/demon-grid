@@ -24,6 +24,8 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - **Past dailies (roadmap step 9):** a Past boards button next to the daily's number lists earlier boards, newest first, with the difficulty, date and score, or whether they are unplayed or in progress. Past boards say that they don't count for the streak.
 - `npm run daily` also writes `daily/index.json`, which lists every board's date and difficulty. The list uses it instead of downloading every board. A damaged past board is left out with a warning.
 - **Stats window (roadmap step 10):** a Stats button next to the daily's number, and a link after finishing one, show the current and best streak, boards played, average score and a bar for each score. It says what counts, and that stats are saved only in this browser.
+- **Cloudflare (roadmap step 11, not published yet):** added `wrangler.jsonc`, which serves `dist/` on `demongrid.com` only, because saved games belong to one address. `npm run deploy` tests, builds and publishes. Requests for plain files are free and unlimited on Cloudflare.
+- `public/_headers` lets browsers keep the files in `assets/`, whose names change with their contents. Everything else, including level data, is checked for a new version on each visit. Tested with Cloudflare's local server.
 
 ## 2026-12-28
 

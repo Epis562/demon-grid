@@ -1,0 +1,4 @@
+# These files get a new name whenever they change, so browsers can keep them for good.
+# Everything else, such as the level data, keeps Cloudflare's default: check for a new version on every visit.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

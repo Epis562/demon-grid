@@ -114,7 +114,8 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 ### [ ] 11. Set up Cloudflare
 - **You:** create an API token that can only publish this site. Save it as a secret in the GitHub repository. Don't paste it in chat.
-- Add `wrangler.jsonc`, which tells Cloudflare to serve `dist/`.
+- Add `wrangler.jsonc`, which tells Cloudflare to serve `dist/`. Done, along with `public/_headers` for caching and `npm run deploy`.
+- In Cloudflare, turn on Always Use HTTPS, and send `www.demongrid.com` to `demongrid.com`.
 - Publish once by hand and check https, both copy buttons and that new level data isn't kept back by caching.
 
 **Done when** the game opens on the domain. Don't share the address yet.
