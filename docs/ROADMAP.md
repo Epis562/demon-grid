@@ -92,6 +92,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 - If the day changes while the page is open, offer the new board without closing the current one.
 - Copied results start with `Demon Grid #12 7/9`.
 - If the daily doesn't load, say so and offer Unlimited.
+- Accept a board whose difficulty doesn't match its weekday, because hand-made boards (step 14) can have any. `isDaily` refuses them today, so the planner must check this instead.
 
 **Done when** all of this works in the browser at desktop and phone width.
 
@@ -134,11 +135,16 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 **Done when** it has worked 3 days in a row without help, and once with the level refresh made to fail.
 
-### [ ] 14. Preview and swap boards
+### [ ] 14. Preview, swap and hand-make boards
 - `npm run daily:preview` lists the coming boards: number, date, difficulty, categories and answers per square.
 - To swap a board, start the workflow by hand on GitHub and enter its date. It refuses today and past days.
+- **Hand-made boards:** you can choose a future board's six categories yourself. They can be existing ones of any size, or custom ones made from a name, a description and a list of levels. Custom categories never appear in unlimited modes.
+- Mark these boards as made by hand, so `npm run daily` never replaces them. It still avoids their categories on the days around them. If a data refresh breaks one of the rules below, it warns you instead.
+- They need at least 3 answers per square, with a warning below 10, and nine different levels must be able to fill the board. Unknown level IDs are refused.
+- They show their real difficulty, with a warning when it doesn't match the weekday.
+- Tests: a hand-made board survives another run, and one that can't be filled is refused.
 
-**Done when** you have swapped one future board.
+**Done when** you have swapped one future board and made another by hand with a custom category.
 
 ## Launch
 
@@ -302,4 +308,4 @@ These came up while writing the steps. Change any you disagree with before its s
 
 # After v3
 
-PvP and easier demons are in `IDEAS.md`. They are not part of v3.
+PvP, easier demons, and automatic creator and verifier categories for daily boards are in `IDEAS.md`. They are not part of v3.

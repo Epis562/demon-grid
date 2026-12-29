@@ -8,3 +8,6 @@
   - Planned for v3, see `ROADMAP.md`
 - PvP mode? (after v3)
 - Easier demons for more casual players, using GDDL's tiers (after v3). AREDL's level details include a GDDL tier, but only for its own extreme demons.
+- Add the ability for me to create daily boards by hand, allowing for custom categories with less than 40 levels to be used there but not necessarily in the unlimited modes (example: verifications of popular players, levels created by specific creators)
+  - Making boards by hand, with custom categories from a list of levels, is planned for v2, see step 14 in `ROADMAP.md`
+  - Automatic creator and verifier categories come later. Verifications need to be saved apart from completions, and creators need one request per level (about 29 minutes once, then only new levels)

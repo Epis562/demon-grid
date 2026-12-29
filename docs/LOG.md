@@ -14,6 +14,7 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - A finished daily is final, so a second tab that still shows it unfinished can't overwrite it.
 - Search and the answers list now include answers that moved to the legacy list after the board was made. An answer that AREDL deletes completely can't be shown, because its name is no longer in the data.
 - Saved games are checked more strictly, so a damaged one is dropped instead of breaking the page.
+- Decided to allow hand-made daily boards before launch (roadmap step 14), so they can have themes and use small or custom categories, such as levels by one creator. Automatic creator and verifier categories wait until after v3.
 
 ## 2026-12-28
 

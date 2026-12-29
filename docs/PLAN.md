@@ -64,7 +64,7 @@ Decisions for the launch:
 | Permission | Pointercrate said yes on 2026-12-28. AREDL has been asked. Launch on its yes, or after 2 weeks without an answer |
 | Analytics | Cloudflare Web Analytics, which uses no cookies |
 | Feedback | A form linked in the footer |
-| People categories | Dropped. No publisher or creator checked has 40 levels |
+| People categories | Dropped from the generator, because no publisher or creator checked has 40 levels. Hand-made daily boards can use them |
 
 Keep adjusting the categories and limits in `src/game/` as playtesting turns up problems.
 
@@ -74,6 +74,7 @@ Keep adjusting the categories and limits in `src/game/` as playtesting turns up 
 - The day changes at 00:00 UTC for everyone. The site opens on today's board.
 - Avoid any category used in the previous 3 days.
 - Keep a queue of 7 days. Boards go live automatically, but any future one can be previewed and swapped.
+- Boards can also be made by hand, with small or custom categories that unlimited modes don't use. They need at least 3 answers per square, are never replaced automatically, and show their real difficulty even if it doesn't match the weekday.
 - Boards are numbered, such as "Demon Grid #12".
 
 **Difficulty** follows the week and is shown on the board. It counts the well-known answers in the square that has the fewest. A level is well known if it's in the top 100 or has 250 or more records.
