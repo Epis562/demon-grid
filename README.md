@@ -7,7 +7,7 @@ Needs Node 24 or newer.
 | Command | What it does |
 |---|---|
 | `npm install` | Installs dependencies |
-| `npm run dev` | Starts the game locally |
+| `npm run dev` | Starts the game locally. Run `npm run daily` first, or the daily board won't load |
 | `npm test` | Runs the tests |
 | `npm run build` | Type-checks and builds the site into `dist/` |
 | `npm run fetch-data` | Refreshes `public/data/levels.json` from AREDL and Pointercrate |

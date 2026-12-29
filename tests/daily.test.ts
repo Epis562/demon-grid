@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Snapshot } from '../src/data/types.ts';
 import { boardFromId, isFairBoard } from '../src/game/board.ts';
 import { buildCategories } from '../src/game/categories.ts';
-import { addDays, dateOf, difficultyOn, FIRST_DAY, isDaily, numberOf, utcDate, type Daily } from '../src/game/daily.ts';
+import { addDays, boardOf, dateOf, difficultyOn, FIRST_DAY, isDaily, numberOf, utcDate, type Daily } from '../src/game/daily.ts';
 import { DAYS_AHEAD, planDailies } from '../src/game/dailyPlanner.ts';
 import { difficultyOf } from '../src/game/difficulty.ts';
 import { snapshot } from './snapshot.ts';
@@ -90,6 +90,15 @@ describe('planDailies', () => {
     expect(updated[1]!.answers[0]).toContain('999999999');
   });
 
+  it('replaces an upcoming board whose difficulty is wrong for its weekday', () => {
+    // Boards that rest nothing, so only the difficulty can rule the moved board out.
+    const wrong = first.find((d) => d.difficulty !== difficultyOn(first[1]!.date))!;
+    const moved = { ...wrong, date: first[1]!.date, number: first[1]!.number };
+    const next = planDailies(snapshot, new Map([[first[0]!.date, first[0]!], [moved.date, moved]]), start);
+    expect(ids(next[1]!)).not.toEqual(ids(moved));
+    expect(next[1]!.difficulty).toBe(difficultyOn(next[1]!.date));
+  });
+
   it('fills a gap without repeating categories from the days around it', () => {
     const existing = byDate(first);
     existing.delete(first[4]!.date);
@@ -100,6 +109,14 @@ describe('planDailies', () => {
   });
 });
 
+it('boardOf makes the board that the file describes', () => {
+  const [daily] = planDailies(snapshot, new Map(), dateOf(1)) as [Daily];
+  const board = boardOf(daily);
+  const generated = boardFromId(categories, board.id)!;
+  expect(board.answers).toEqual(generated.answers);
+  expect(board.rows.map((c) => c.label)).toEqual(generated.rows.map((c) => c.label));
+});
+
 describe('isDaily', () => {
   const [daily] = planDailies(snapshot, new Map(), dateOf(1)) as [Daily];
   const { date } = daily;
@@ -108,11 +125,16 @@ describe('isDaily', () => {
     expect(isDaily(JSON.parse(JSON.stringify(daily)), date)).toBe(true);
   });
 
+  it("accepts a difficulty that doesn't match the weekday", () => {
+    const other = difficultyOn(date) === 'Hard' ? 'Easy' : 'Hard';
+    expect(isDaily({ ...daily, difficulty: other }, date)).toBe(true);
+  });
+
   it.each([
     ['nothing', null],
     ['another date', { ...daily, date: addDays(date, 1) }],
     ['the wrong number', { ...daily, number: 5 }],
-    ['the wrong difficulty', { ...daily, difficulty: 'Hard' }],
+    ['an unknown difficulty', { ...daily, difficulty: 'Insane' }],
     ['a missing row', { ...daily, rows: daily.rows.slice(1) }],
     ['a category without a label', { ...daily, columns: daily.columns.map((c) => ({ ...c, label: undefined })) }],
     ['a missing square', { ...daily, answers: daily.answers.slice(1) }],

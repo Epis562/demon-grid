@@ -71,11 +71,12 @@ Keep adjusting the categories and limits in `src/game/` as playtesting turns up 
 ## 4. Daily boards (v2)
 
 - Boards are generated ahead of time by a script, one file per date. Each file stores its **categories and valid answer IDs**, so a list change can't alter a puzzle in progress.
-- The day changes at 00:00 UTC for everyone. The site opens on today's board.
+- The day changes at 00:00 UTC for everyone. The site opens on today's board. If the day changes while a board is open, the new one is offered and the old one stays.
 - Avoid any category used in the previous 3 days.
 - Keep a queue of 7 days. Boards go live automatically, but any future one can be previewed and swapped.
 - Boards can also be made by hand, with small or custom categories that unlimited modes don't use. They need at least 3 answers per square, are never replaced automatically, and show their real difficulty even if it doesn't match the weekday.
-- Boards are numbered, such as "Demon Grid #12".
+- Boards are numbered, such as "Demon Grid #12", and `#daily-12` links to one. Today's board shows no code in the address bar, so a bookmark always opens the current day.
+- Random boards are under Unlimited, next to Daily at the top.
 
 **Difficulty** follows the week and is shown on the board. It counts the well-known answers in the square that has the fewest. A level is well known if it's in the top 100 or has 250 or more records.
 

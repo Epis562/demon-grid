@@ -1,25 +1,18 @@
-import { CELL_COUNT, SIZE } from './board.ts';
-import type { Difficulty } from './difficulty.ts';
+import { boardIdOf, CELL_COUNT, SIZE, type Board } from './board.ts';
+import type { CategoryInfo } from './categories.ts';
+import { DIFFICULTIES, type Difficulty } from './difficulty.ts';
 
 /** The date of board #1. Provisional: set it to the first day of the test week, and never change it after that. */
 export const FIRST_DAY = '2026-12-28';
 
-/** The parts of a category that the game shows, saved so that later data changes can't alter the board. */
-export interface DailyCategory {
-  id: string;
-  label: string;
-  description: string;
-  group: string;
-}
-
-/** The contents of `daily/<date>.json`. */
+/** The contents of `daily/<date>.json`. Categories are saved in full, so later data changes can't alter the board. */
 export interface Daily {
   number: number;
   /** In UTC, as YYYY-MM-DD. */
   date: string;
   difficulty: Difficulty;
-  rows: DailyCategory[];
-  columns: DailyCategory[];
+  rows: CategoryInfo[];
+  columns: CategoryInfo[];
   /** Valid level IDs for each square, row by row. */
   answers: string[][];
 }
@@ -36,7 +29,10 @@ export const numberOf = (date: string): number => (Date.parse(date) - Date.parse
 
 export const dateOf = (number: number): string => addDays(FIRST_DAY, number - 1);
 
-/** Easy from Monday to Wednesday, Medium from Thursday to Saturday, Hard on Sunday. */
+/** When the day after this one starts, which is when the next board comes out. */
+export const endOf = (date: string): number => Date.parse(date) + DAY_MS;
+
+/** The difficulty of generated boards: Easy from Monday to Wednesday, Medium from Thursday to Saturday, Hard on Sunday. */
 export function difficultyOn(date: string): Difficulty {
   const weekday = new Date(date).getUTCDay();
   if (weekday === 0) return 'Hard';
@@ -63,10 +59,17 @@ export function isDaily(value: unknown, date: string): value is Daily {
   return (
     value.date === date &&
     value.number === numberOf(date) &&
-    value.difficulty === difficultyOn(date) &&
+    DIFFICULTIES.some((difficulty) => difficulty === value.difficulty) &&
     [rows, columns].every((axis) => Array.isArray(axis) && axis.length === SIZE && axis.every(isCategory)) &&
     Array.isArray(answers) &&
     answers.length === CELL_COUNT &&
     answers.every(isAnswerList)
   );
 }
+
+export const boardOf = ({ rows, columns, answers }: Daily): Board => ({
+  id: boardIdOf(rows, columns),
+  rows,
+  columns,
+  answers: answers.map((cell) => new Set(cell)),
+});

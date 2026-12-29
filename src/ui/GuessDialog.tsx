@@ -1,13 +1,13 @@
 import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
 import type { Level } from '../data/types.ts';
-import type { PlayableCategory } from '../game/categories.ts';
+import type { CategoryInfo } from '../game/categories.ts';
 import type { Blocked } from '../game/game.ts';
 import type { Search } from '../game/search.ts';
 import { Dialog } from './Dialog.tsx';
 
 interface Props {
-  row: PlayableCategory;
-  column: PlayableCategory;
+  row: CategoryInfo;
+  column: CategoryInfo;
   guessesLeft: number;
   search: Search;
   blocked: (levelId: string) => Blocked | null;

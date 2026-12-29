@@ -1,6 +1,6 @@
 import { useId, type CSSProperties } from 'react';
 import { CELL_COUNT, SIZE, type Board as BoardData } from '../game/board.ts';
-import type { PlayableCategory } from '../game/categories.ts';
+import type { CategoryInfo } from '../game/categories.ts';
 import { outcome, score, solvedBy, type Game } from '../game/game.ts';
 
 interface Props {
@@ -56,7 +56,7 @@ export function Board({ board, game, onOpen }: Props) {
   );
 }
 
-function CategoryLabel({ category }: { category: PlayableCategory }) {
+function CategoryLabel({ category }: { category: CategoryInfo }) {
   const id = useId();
   return (
     <>

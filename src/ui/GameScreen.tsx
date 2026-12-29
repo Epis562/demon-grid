@@ -2,30 +2,102 @@ import { useMemo, useState } from 'react';
 import type { Level, Snapshot } from '../data/types.ts';
 import { CELL_COUNT, SIZE } from '../game/board.ts';
 import type { PlayableCategory } from '../game/categories.ts';
-import { blockedReason, giveUp, guess, guessesLeft, outcome, score, shareText, solvedBy } from '../game/game.ts';
+import { numberOf, utcDate } from '../game/daily.ts';
+import { blockedReason, giveUp, guess, guessesLeft, outcome, score, shareText, solvedBy, type Game } from '../game/game.ts';
+import { dailyCode } from '../game/links.ts';
 import { createSearch, levelsForBoard } from '../game/search.ts';
 import { AnswersDialog } from './AnswersDialog.tsx';
 import { Board } from './Board.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 import { CopyButton } from './CopyButton.tsx';
+import { DailyInfo } from './DailyInfo.tsx';
 import { Ground } from './Ground.tsx';
 import { GuessDialog } from './GuessDialog.tsx';
 import { GuessTrack } from './GuessTrack.tsx';
 import logo from './images/logo.png';
-import { useGame } from './useGame.ts';
+import { useGame, type Session } from './useGame.ts';
 
 interface Props {
   snapshot: Snapshot;
   categories: PlayableCategory[];
 }
 
+export function GameScreen({ snapshot, categories }: Props) {
+  const { view, setGame, newBoard, openToday, openUnlimited, retry } = useGame(categories);
+  const current = (mode: typeof view.mode) => (view.mode === mode ? 'page' : undefined);
+
+  return (
+    <>
+      <header className="top">
+        <h1>
+          <img src={logo} width={1053} height={144} alt="Demon Grid" />
+        </h1>
+        <nav className="modes" aria-label="Game modes">
+          <button type="button" aria-current={current('daily')} onClick={openToday}>
+            Daily
+          </button>
+          <button type="button" aria-current={current('unlimited')} onClick={openUnlimited}>
+            Unlimited
+          </button>
+        </nav>
+      </header>
+
+      {view.status === 'loading' && (
+        <p className="notice" role="status">
+          Loading the board…
+        </p>
+      )}
+      {view.status === 'failed' && (
+        <div className="notice" role="alert">
+          <p>
+            {view.date === utcDate(Date.now()) ? 'Today’s board' : `Board #${numberOf(view.date)}`} didn’t load. Check your
+            connection and try again, or play an Unlimited board.
+          </p>
+          <div className="notice-actions">
+            <button type="button" className="button" onClick={() => retry(view.date)}>
+              Try again
+            </button>
+            <button type="button" className="button quiet" onClick={openUnlimited}>
+              Play Unlimited
+            </button>
+          </div>
+        </div>
+      )}
+      {view.status === 'ready' && (
+        <Play
+          snapshot={snapshot}
+          session={view.session}
+          setGame={setGame}
+          onNewBoard={newBoard}
+          onOpenToday={openToday}
+        />
+      )}
+    </>
+  );
+}
+
+interface PlayProps {
+  snapshot: Snapshot;
+  session: Session;
+  setGame: (game: Game) => void;
+  onNewBoard: () => void;
+  onOpenToday: () => void;
+}
+
 type OpenDialog = { type: 'square'; cell: number } | { type: 'give-up' } | { type: 'new-board' };
 
 const HEADINGS = { complete: 'Grid complete!', 'out-of-guesses': 'Out of guesses', 'gave-up': 'Grid over' };
 
-export function GameScreen({ snapshot, categories }: Props) {
-  const { board, game, badLink, setGame, startNew } = useGame(categories);
+function Play({ snapshot, session, setGame, onNewBoard, onOpenToday }: PlayProps) {
+  const { daily, board, game, notice } = session;
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
+
+  // Going back or forward can change the board while a dialog is open.
+  const [shownBoard, setShownBoard] = useState(board);
+  if (shownBoard !== board) {
+    setShownBoard(board);
+    setDialog(null);
+  }
 
   const levels = useMemo(() => levelsForBoard(snapshot.levels, board.answers), [snapshot, board]);
   const search = useMemo(() => createSearch(levels), [levels]);
@@ -33,7 +105,7 @@ export function GameScreen({ snapshot, categories }: Props) {
   const state = outcome(game);
   const playing = state === 'playing';
   const left = guessesLeft(game);
-  const link = `${location.origin}${location.pathname}#${board.id}`;
+  const link = `${location.origin}${location.pathname}#${daily ? dailyCode(daily.date) : board.id}`;
   const lastGuess = game.guesses.at(-1);
 
   const cell = dialog?.type === 'square' ? dialog.cell : 0;
@@ -49,31 +121,35 @@ export function GameScreen({ snapshot, categories }: Props) {
   const closed = () => setDialog(null);
 
   let message = 'Pick a square, then name a level that fits its row and its column.';
-  if (badLink && !lastGuess) message = 'That link doesn’t lead to a playable board, so here’s another one.';
-  if (lastGuess) {
+  if (notice) {
+    message = notice;
+  } else if (lastGuess) {
     message = lastGuess.correct ? `${lastGuess.levelName} fits!` : `${lastGuess.levelName} doesn’t fit that square.`;
   }
-  const tone = lastGuess ? (lastGuess.correct ? 'right' : 'wrong') : '';
+  const tone = lastGuess && !notice ? (lastGuess.correct ? 'right' : 'wrong') : '';
 
   return (
     <>
-      <header className="top">
-        <h1>
-          <img src={logo} width={1053} height={144} alt="Demon Grid" />
-        </h1>
-        <div className="status" role="status">
-          {playing ? (
-            <p className={tone}>{message}</p>
-          ) : (
-            <>
-              <h2>{HEADINGS[state]}</h2>
-              <p>
-                You filled {score(game)} of {CELL_COUNT} squares. Pick any square to see every level that fits.
-              </p>
-            </>
-          )}
-        </div>
-      </header>
+      {daily && (
+        <p className="daily-label">
+          #{daily.number} · {daily.difficulty}
+        </p>
+      )}
+      <div className="status" role="status">
+        {playing ? (
+          <p className={tone}>{message}</p>
+        ) : (
+          <>
+            <h2>{HEADINGS[state]}</h2>
+            {notice && <p>{notice}</p>}
+            <p>
+              You filled {score(game)} of {CELL_COUNT} squares. Pick any square to see every level that fits.
+            </p>
+          </>
+        )}
+      </div>
+
+      {daily && <DailyInfo daily={daily} over={!playing} onOpenToday={onOpenToday} />}
 
       <main>
         <GuessTrack game={game} />
@@ -81,13 +157,15 @@ export function GameScreen({ snapshot, categories }: Props) {
         <div className="actions">
           {playing ? (
             <>
-              <button
-                type="button"
-                className="button"
-                onClick={() => (game.guesses.length > 0 ? setDialog({ type: 'new-board' }) : startNew())}
-              >
-                New board
-              </button>
+              {!daily && (
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => (game.guesses.length > 0 ? setDialog({ type: 'new-board' }) : onNewBoard())}
+                >
+                  New board
+                </button>
+              )}
               <CopyButton label="Copy link" text={link} className="button quiet" />
               <button type="button" className="button danger" onClick={() => setDialog({ type: 'give-up' })}>
                 Give up
@@ -95,10 +173,16 @@ export function GameScreen({ snapshot, categories }: Props) {
             </>
           ) : (
             <>
-              <button type="button" className="button" onClick={startNew}>
-                Play another
-              </button>
-              <CopyButton label="Copy result" text={shareText(game, link)} className="button quiet" />
+              {!daily && (
+                <button type="button" className="button" onClick={onNewBoard}>
+                  Play another
+                </button>
+              )}
+              <CopyButton
+                label="Copy result"
+                text={shareText(game, link, daily?.number)}
+                className={daily ? 'button' : 'button quiet'}
+              />
               <CopyButton label="Copy link" text={link} className="button quiet" />
             </>
           )}
@@ -134,7 +218,11 @@ export function GameScreen({ snapshot, categories }: Props) {
       {dialog?.type === 'give-up' && (
         <ConfirmDialog
           title="Give up?"
-          message="This ends the game and shows the answers for every square."
+          message={
+            daily && daily.date === utcDate(Date.now()) && game.guesses.length === 0
+              ? 'This ends the game and shows the answers. It won’t count for your streak, because you haven’t guessed yet.'
+              : 'This ends the game and shows the answers for every square.'
+          }
           confirmLabel="Give up"
           onConfirm={() => setGame(giveUp(game))}
           onClosed={closed}
@@ -145,7 +233,7 @@ export function GameScreen({ snapshot, categories }: Props) {
           title="Start a new board?"
           message="You can come back to this one only if you copy its link first."
           confirmLabel="New board"
-          onConfirm={startNew}
+          onConfirm={onNewBoard}
           onClosed={closed}
         />
       )}

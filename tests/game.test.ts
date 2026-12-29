@@ -71,3 +71,7 @@ describe('ending', () => {
 it('builds share text', () => {
   expect(shareText(play([[0, 'r0'], [4, 'r4'], [5, 'x1']]), 'URL')).toBe('Demon Grid 2/9\n🟩⬛⬛\n⬛🟩⬛\n⬛⬛⬛\nURL');
 });
+
+it('puts the number of a daily in its share text', () => {
+  expect(shareText(play([[0, 'r0']]), 'URL', 12)).toMatch(/^Demon Grid #12 1\/9\n/);
+});

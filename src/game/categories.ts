@@ -1,12 +1,16 @@
 import { PLAYERS } from '../data/players.ts';
 import type { Level, Snapshot } from '../data/types.ts';
 
-export interface Category {
+/** The parts of a category that players see. */
+export interface CategoryInfo {
   /** Short and stable, because it appears in share links. */
   id: string;
   label: string;
   description: string;
   group: string;
+}
+
+export interface Category extends CategoryInfo {
   matches(level: Level): boolean;
 }
 

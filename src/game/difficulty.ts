@@ -1,6 +1,7 @@
 import type { Level } from '../data/types.ts';
 
-export type Difficulty = 'Easy' | 'Medium' | 'Hard';
+export const DIFFICULTIES = ['Easy', 'Medium', 'Hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
 
 /** A level is well known if it's this high on the list or has this many records. */
 const WELL_KNOWN_POSITION = 100;

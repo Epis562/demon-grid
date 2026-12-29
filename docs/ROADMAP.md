@@ -84,7 +84,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 **Done when** the rules in `PLAN.md` section 4 are tested.
 
-### [ ] 8. Daily screen
+### [x] 8. Daily screen
 - Add Daily and Unlimited buttons at the top. A visit without a link opens today's daily. Unlimited opens the last random board.
 - Links: `#daily-12` opens board 12, and random boards keep their current links. Today's daily shows no code in the address bar, so a bookmark always opens the current day.
 - Show the number and difficulty, such as "#12 · Hard". Hide New board on dailies.
@@ -92,14 +92,14 @@ Once data refreshes daily, categories and levels change without anyone watching.
 - If the day changes while the page is open, offer the new board without closing the current one.
 - Copied results start with `Demon Grid #12 7/9`.
 - If the daily doesn't load, say so and offer Unlimited.
-- Accept a board whose difficulty doesn't match its weekday, because hand-made boards (step 14) can have any. `isDaily` refuses them today, so the planner must check this instead.
+- Accept a board whose difficulty doesn't match its weekday, because hand-made boards (step 14) can have any. The planner checks the difficulty of generated boards instead.
 
 **Done when** all of this works in the browser at desktop and phone width.
 
 ### [ ] 9. Past dailies
 - A list of past boards, newest first, with the number, difficulty and your score. Unplayed boards are marked.
 - A past daily says that it doesn't count for the streak.
-- Links to days that haven't started open today's board with a message.
+- Links to days that haven't started open today's board with a message. Done in step 8.
 
 **Done when** any past daily can be opened and finished without changing the streak.
 

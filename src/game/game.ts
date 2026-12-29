@@ -55,8 +55,10 @@ export function guess(game: Game, board: Board, cell: number, level: Level): Gam
 
 export const giveUp = (game: Game): Game => (outcome(game) === 'playing' ? { ...game, gaveUp: true } : game);
 
-export function shareText(game: Game, url: string): string {
+/** Daily boards have a number, and random ones don't. */
+export function shareText(game: Game, url: string, dailyNumber?: number): string {
   const squares = Array.from({ length: CELL_COUNT }, (_, cell) => (solvedBy(game, cell) ? '🟩' : '⬛'));
   const lines = Array.from({ length: SIZE }, (_, row) => squares.slice(row * SIZE, (row + 1) * SIZE).join(''));
-  return [`Demon Grid ${score(game)}/${CELL_COUNT}`, ...lines, url].join('\n');
+  const title = dailyNumber === undefined ? 'Demon Grid' : `Demon Grid #${dailyNumber}`;
+  return [`${title} ${score(game)}/${CELL_COUNT}`, ...lines, url].join('\n');
 }

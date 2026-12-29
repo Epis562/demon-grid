@@ -15,6 +15,12 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - Search and the answers list now include answers that moved to the legacy list after the board was made. An answer that AREDL deletes completely can't be shown, because its name is no longer in the data.
 - Saved games are checked more strictly, so a damaged one is dropped instead of breaking the page.
 - Decided to allow hand-made daily boards before launch (roadmap step 14), so they can have themes and use small or custom categories, such as levels by one creator. Automatic creator and verifier categories wait until after v3.
+- **Daily screen (roadmap step 8):** the game opens on today's board, with Daily and Unlimited buttons at the top. Dailies show their number and difficulty and, once finished, the streak and the time until the next board. `#daily-12` links open a daily, and results start with `Demon Grid #12 7/9`.
+- A visit without a link used to open the last random board. Unlimited does that now.
+- The browser's back button returns to the previous mode after switching between Daily and Unlimited.
+- A link to a board that isn't out yet opens today's with a message. Giving up on today's board before guessing warns that it won't count for the streak.
+- Daily files may now have any difficulty, for hand-made boards. The planner still replaces generated boards that don't match their weekday.
+- The new buttons and label take up height, so on short windows (about 650 px) the buttons under the board need scrolling.
 
 ## 2026-12-28
 

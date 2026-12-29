@@ -1,7 +1,7 @@
 import type { Level, Snapshot } from '../data/types.ts';
 import { boardFromId, generateBoard, isFairBoard, type Board } from './board.ts';
-import { buildCategories, type PlayableCategory } from './categories.ts';
-import { addDays, difficultyOn, numberOf, type Daily, type DailyCategory } from './daily.ts';
+import { buildCategories, type CategoryInfo, type PlayableCategory } from './categories.ts';
+import { addDays, difficultyOn, numberOf, type Daily } from './daily.ts';
 import { difficultyOf } from './difficulty.ts';
 
 /** How many boards are kept ready after today's. */
@@ -13,7 +13,7 @@ const MAX_TRIES = 1000;
 const categoryIds = (daily: Daily): string[] => [...daily.rows, ...daily.columns].map((c) => c.id);
 
 function toDaily(date: string, { rows, columns, answers }: Board): Daily {
-  const shown = ({ id, label, description, group }: PlayableCategory): DailyCategory => ({ id, label, description, group });
+  const shown = ({ id, label, description, group }: CategoryInfo): CategoryInfo => ({ id, label, description, group });
   return {
     number: numberOf(date),
     date,

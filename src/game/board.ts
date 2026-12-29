@@ -1,4 +1,4 @@
-import type { PlayableCategory } from './categories.ts';
+import type { CategoryInfo, PlayableCategory } from './categories.ts';
 import { createRandom } from './random.ts';
 
 export const SIZE = 3;
@@ -7,11 +7,21 @@ export const CELL_COUNT = SIZE * SIZE;
 export interface Board {
   /** The six category IDs. Used in links and as the key for saved games. */
   id: string;
-  rows: PlayableCategory[];
-  columns: PlayableCategory[];
+  rows: CategoryInfo[];
+  columns: CategoryInfo[];
   /** Valid level IDs for each square, row by row. */
   answers: ReadonlySet<string>[];
 }
+
+/** A board made from the current level data. Daily boards are read from a file instead. */
+export interface GeneratedBoard extends Board {
+  rows: PlayableCategory[];
+  columns: PlayableCategory[];
+}
+
+/** The ID of a board with these categories. */
+export const boardIdOf = (rows: CategoryInfo[], columns: CategoryInfo[]): string =>
+  [...rows, ...columns].map((c) => c.id).join('_');
 
 /** Smaller categories are never drawn, but links that already use them still open. */
 export const MIN_LEVELS = 40;
@@ -45,9 +55,9 @@ const CATEGORY_WEIGHTS: Record<string, number> = {
   'records-under-50': 0.5,
 };
 
-export function createBoard(rows: PlayableCategory[], columns: PlayableCategory[]): Board {
+export function createBoard(rows: PlayableCategory[], columns: PlayableCategory[]): GeneratedBoard {
   return {
-    id: [...rows, ...columns].map((c) => c.id).join('_'),
+    id: boardIdOf(rows, columns),
     rows,
     columns,
     answers: rows.flatMap((row) => columns.map((column) => row.levelIds.intersection(column.levelIds))),
@@ -79,7 +89,7 @@ function isRedundant(a: PlayableCategory, b: PlayableCategory): boolean {
 }
 
 /** Checks a board against every generator rule. */
-export function isFairBoard({ rows, columns, answers }: Board): boolean {
+export function isFairBoard({ rows, columns, answers }: GeneratedBoard): boolean {
   const all = [...rows, ...columns];
   if (new Set(all.map((c) => c.id)).size !== all.length) return false;
 
@@ -108,7 +118,7 @@ function pickCategories(categories: PlayableCategory[], random: () => number): P
 }
 
 /** Generates a fair board. The same seed and level data always give the same board. */
-export function generateBoard(categories: PlayableCategory[], seed: string): Board {
+export function generateBoard(categories: PlayableCategory[], seed: string): GeneratedBoard {
   const random = createRandom(seed);
   const largeEnough = categories.filter((c) => c.levelIds.size >= MIN_LEVELS);
   for (let i = 0; i < MAX_TRIES; i++) {
@@ -123,7 +133,7 @@ export function generateBoard(categories: PlayableCategory[], seed: string): Boa
  * Rebuilds a board from its ID, or returns null if it can't be played.
  * Neither fairness limits nor MIN_LEVELS are applied, so old links keep working when the list moves slightly.
  */
-export function boardFromId(categories: PlayableCategory[], id: string): Board | null {
+export function boardFromId(categories: PlayableCategory[], id: string): GeneratedBoard | null {
   const byId = new Map(categories.map((c) => [c.id, c]));
   const picked = id.split('_').map((part) => byId.get(part));
   if (picked.length !== SIZE * 2 || !picked.every((c) => c !== undefined)) return null;
