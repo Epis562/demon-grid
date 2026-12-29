@@ -15,6 +15,7 @@ import { Ground } from './Ground.tsx';
 import { GuessDialog } from './GuessDialog.tsx';
 import { GuessTrack } from './GuessTrack.tsx';
 import logo from './images/logo.png';
+import { PastDialog } from './PastDialog.tsx';
 import { useGame, type Session } from './useGame.ts';
 
 interface Props {
@@ -24,6 +25,8 @@ interface Props {
 
 export function GameScreen({ snapshot, categories }: Props) {
   const { view, setGame, newBoard, openToday, openUnlimited, retry } = useGame(categories);
+  const [showPast, setShowPast] = useState(false);
+  const daily = view.status === 'ready' ? view.session.daily : null;
   const current = (mode: typeof view.mode) => (view.mode === mode ? 'page' : undefined);
 
   return (
@@ -40,6 +43,18 @@ export function GameScreen({ snapshot, categories }: Props) {
             Unlimited
           </button>
         </nav>
+        {view.mode === 'daily' && (
+          <div className="daily-bar">
+            {daily && (
+              <p>
+                #{daily.number} · {daily.difficulty}
+              </p>
+            )}
+            <button type="button" className="text-button" onClick={() => setShowPast(true)}>
+              Past boards
+            </button>
+          </div>
+        )}
       </header>
 
       {view.status === 'loading' && (
@@ -72,6 +87,8 @@ export function GameScreen({ snapshot, categories }: Props) {
           onOpenToday={openToday}
         />
       )}
+
+      {showPast && <PastDialog openDate={daily?.date} onClosed={() => setShowPast(false)} />}
     </>
   );
 }
@@ -89,7 +106,7 @@ type OpenDialog = { type: 'square'; cell: number } | { type: 'give-up' } | { typ
 const HEADINGS = { complete: 'Grid complete!', 'out-of-guesses': 'Out of guesses', 'gave-up': 'Grid over' };
 
 function Play({ snapshot, session, setGame, onNewBoard, onOpenToday }: PlayProps) {
-  const { daily, board, game, notice } = session;
+  const { daily, openedLate, board, game, notice } = session;
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
 
   // Going back or forward can change the board while a dialog is open.
@@ -130,11 +147,6 @@ function Play({ snapshot, session, setGame, onNewBoard, onOpenToday }: PlayProps
 
   return (
     <>
-      {daily && (
-        <p className="daily-label">
-          #{daily.number} · {daily.difficulty}
-        </p>
-      )}
       <div className="status" role="status">
         {playing ? (
           <p className={tone}>{message}</p>
@@ -149,7 +161,7 @@ function Play({ snapshot, session, setGame, onNewBoard, onOpenToday }: PlayProps
         )}
       </div>
 
-      {daily && <DailyInfo daily={daily} over={!playing} onOpenToday={onOpenToday} />}
+      {daily && <DailyInfo daily={daily} openedLate={openedLate} over={!playing} onOpenToday={onOpenToday} />}
 
       <main>
         <GuessTrack game={game} />

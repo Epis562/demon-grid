@@ -76,6 +76,7 @@ Keep adjusting the categories and limits in `src/game/` as playtesting turns up 
 - Keep a queue of 7 days. Boards go live automatically, but any future one can be previewed and swapped.
 - Boards can also be made by hand, with small or custom categories that unlimited modes don't use. They need at least 3 answers per square, are never replaced automatically, and show their real difficulty even if it doesn't match the weekday.
 - Boards are numbered, such as "Demon Grid #12", and `#daily-12` links to one. Today's board shows no code in the address bar, so a bookmark always opens the current day.
+- `daily/index.json` lists the date and difficulty of every board, so the list of past boards doesn't need each file.
 - Random boards are under Unlimited, next to Daily at the top.
 
 **Difficulty** follows the week and is shown on the board. It counts the well-known answers in the square that has the fewest. A level is well known if it's in the top 100 or has 250 or more records.
@@ -86,7 +87,7 @@ Keep adjusting the categories and limits in `src/game/` as playtesting turns up 
 | Thursday to Saturday | Medium | 3 to 5 |
 | Sunday | Hard | 0 to 2 |
 
-**Streak:** a board counts if it's finished before 00:00 UTC on its day, whatever the score. Giving up counts after at least one guess. Past boards can be played, but don't count. A finished result is final.
+**Streak:** a board counts if it's finished before 00:00 UTC on its day, whatever the score. Giving up counts after at least one guess. Past boards can be played from a list, but don't count. A finished result is final.
 
 **Stats** use the same boards as the streak: current and best streak, games played, average score, and how often each score was reached.
 

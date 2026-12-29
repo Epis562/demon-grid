@@ -247,6 +247,10 @@ a {
   gap: 0.5rem;
 }
 
+.modes:last-child {
+  margin-bottom: 0.5rem;
+}
+
 .modes button {
   min-height: 2.75rem;
   padding: 0.25rem 1rem;
@@ -270,11 +274,31 @@ a {
   }
 }
 
-.daily-label {
-  margin-top: 0.5rem;
-  text-align: center;
+.daily-bar {
+  min-height: 2.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
   font-weight: 800;
   font-stretch: 80%;
+}
+
+.text-button {
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--lit);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .text-button:hover {
+    color: var(--ink);
+  }
 }
 
 .daily-info {
@@ -307,7 +331,7 @@ a {
 .status {
   width: min(100%, 48rem);
   min-height: 1.5rem;
-  margin: 0.5rem auto;
+  margin: 0 auto 0.5rem;
   padding: 0 1rem;
   text-align: center;
   font-size: 1.0625rem;
@@ -990,4 +1014,60 @@ main {
 
 .answers .chosen .answer-position {
   color: inherit;
+}
+
+/* Past boards */
+
+.past {
+  min-height: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.past a {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Inside the row, because the list cuts off anything outside it. */
+.past a:focus-visible {
+  outline-offset: -3px;
+}
+
+.past a[aria-current] {
+  background: var(--stone-low);
+}
+
+@media (hover: hover) {
+  .past a:hover {
+    background: var(--stone);
+  }
+}
+
+.past small {
+  margin-left: 0.4rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* Too narrow for the date to fit beside the difficulty on every row. */
+@media (max-width: 40rem) {
+  .past small {
+    display: block;
+    margin: 0;
+  }
+}
+
+.past-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.past-status.unplayed {
+  color: var(--lit);
 }

@@ -21,6 +21,8 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - A link to a board that isn't out yet opens today's with a message. Giving up on today's board before guessing warns that it won't count for the streak.
 - Daily files may now have any difficulty, for hand-made boards. The planner still replaces generated boards that don't match their weekday.
 - The new buttons and label take up height, so on short windows (about 650 px) the buttons under the board need scrolling.
+- **Past dailies (roadmap step 9):** a Past boards button next to the daily's number lists earlier boards, newest first, with the difficulty, date and score, or whether they are unplayed or in progress. Past boards say that they don't count for the streak.
+- `npm run daily` also writes `daily/index.json`, which lists every board's date and difficulty. The list uses it instead of downloading every board. A damaged past board is left out with a warning.
 
 ## 2026-12-28
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Snapshot } from '../src/data/types.ts';
 import { boardFromId, isFairBoard } from '../src/game/board.ts';
 import { buildCategories } from '../src/game/categories.ts';
-import { addDays, boardOf, dateOf, difficultyOn, FIRST_DAY, isDaily, numberOf, utcDate, type Daily } from '../src/game/daily.ts';
+import { addDays, boardOf, dateOf, difficultyOn, FIRST_DAY, isDaily, isDailyIndex, numberOf, pastBoards, utcDate, type Daily } from '../src/game/daily.ts';
 import { DAYS_AHEAD, planDailies } from '../src/game/dailyPlanner.ts';
 import { difficultyOf } from '../src/game/difficulty.ts';
 import { snapshot } from './snapshot.ts';
@@ -141,5 +141,21 @@ describe('isDaily', () => {
     ['an empty square', { ...daily, answers: [[], ...daily.answers.slice(1)] }],
   ])('rejects %s', (_, value) => {
     expect(isDaily(value, date)).toBe(false);
+  });
+});
+
+describe('the list of boards', () => {
+  const item = (day: number) => ({ date: dateOf(day), difficulty: 'Easy' as const });
+
+  it('gives the past ones, newest first', () => {
+    expect(pastBoards([0, 1, 2, 3, 4, 5].map(item), dateOf(4))).toEqual([3, 2, 1].map(item));
+    expect(pastBoards([item(1)], dateOf(1))).toEqual([]);
+  });
+
+  it('is only accepted when every entry is complete', () => {
+    expect(isDailyIndex([item(1), item(2)])).toBe(true);
+    expect(isDailyIndex([item(1), { date: 'soon', difficulty: 'Easy' }])).toBe(false);
+    expect(isDailyIndex([{ ...item(1), difficulty: 'Insane' }])).toBe(false);
+    expect(isDailyIndex(null)).toBe(false);
   });
 });

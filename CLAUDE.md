@@ -16,7 +16,7 @@ An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demo
 - `npm run typecheck`: check types
 - `npm run build`: check types and build into `dist/`
 - `npm run fetch-data`: refresh `public/data/levels.json` from AREDL and Pointercrate
-- `npm run daily`: create the daily boards for today and the next 7 days in `public/data/daily/`, which git ignores
+- `npm run daily`: create the daily boards for today and the next 7 days in `public/data/daily/`, which git ignores, and `index.json`, which lists them all
 
 Run the tests and type check after changing code. Check interface changes in the browser at desktop and phone width.
 

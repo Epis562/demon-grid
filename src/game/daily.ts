@@ -17,6 +17,9 @@ export interface Daily {
   answers: string[][];
 }
 
+/** One board in `daily/index.json`, which lists every board so that past ones can be browsed. */
+export type DailySummary = Pick<Daily, 'date' | 'difficulty'>;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The UTC date at a time, which is when daily boards change. */
@@ -52,6 +55,22 @@ const isAnswerList = (value: unknown): boolean =>
   value.every((id) => typeof id === 'string') &&
   new Set(value).size === value.length;
 
+const isDifficulty = (value: unknown): boolean => DIFFICULTIES.some((difficulty) => difficulty === value);
+
+export const isDailyIndex = (value: unknown): value is DailySummary[] =>
+  Array.isArray(value) &&
+  value.every(
+    (item) =>
+      isObject(item) &&
+      typeof item.date === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
+      isDifficulty(item.difficulty),
+  );
+
+/** The boards from before today, newest first. The index also lists the ones that aren't out yet. */
+export const pastBoards = (index: DailySummary[], today: string): DailySummary[] =>
+  index.filter(({ date }) => date >= FIRST_DAY && date < today).sort((a, b) => (a.date < b.date ? 1 : -1));
+
 /** Whether the contents of a daily file are complete and belong to this date. */
 export function isDaily(value: unknown, date: string): value is Daily {
   if (!isObject(value)) return false;
@@ -59,7 +78,7 @@ export function isDaily(value: unknown, date: string): value is Daily {
   return (
     value.date === date &&
     value.number === numberOf(date) &&
-    DIFFICULTIES.some((difficulty) => difficulty === value.difficulty) &&
+    isDifficulty(value.difficulty) &&
     [rows, columns].every((axis) => Array.isArray(axis) && axis.length === SIZE && axis.every(isCategory)) &&
     Array.isArray(answers) &&
     answers.length === CELL_COUNT &&

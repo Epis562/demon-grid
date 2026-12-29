@@ -10,6 +10,8 @@ import { lastBoardId, loadDailyGame, loadGame, saveDailyGame, saveGame } from '.
 export interface Session {
   /** Null on a random board. */
   daily: Daily | null;
+  /** The daily was already over when it was opened, unlike one that was left open past 00:00 UTC. */
+  openedLate: boolean;
   board: Board;
   game: Game;
   /** Set when the link in the address bar led somewhere else. Gone after the next guess. */
@@ -55,7 +57,7 @@ export function useGame(categories: PlayableCategory[]) {
     // Even without a guess, so that Unlimited comes back to this board.
     saveGame(game);
     setAddress(board.id, push);
-    setView({ status: 'ready', mode: 'unlimited', session: { daily: null, board, game, notice } });
+    setView({ status: 'ready', mode: 'unlimited', session: { daily: null, openedLate: false, board, game, notice } });
   }, []);
 
   const showDaily = useCallback(async (date: string, notice: string | null, push = false) => {
@@ -68,7 +70,7 @@ export function useGame(categories: PlayableCategory[]) {
       const daily = await loadDaily(date);
       const board = boardOf(daily);
       const game = loadDailyGame(date, board.id) ?? newGame(board);
-      next = { status: 'ready', mode: 'daily', session: { daily, board, game, notice } };
+      next = { status: 'ready', mode: 'daily', session: { daily, openedLate: date < today(), board, game, notice } };
     } catch (error) {
       console.error(error);
       next = { status: 'failed', mode: 'daily', date };

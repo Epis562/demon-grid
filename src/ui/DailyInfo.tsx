@@ -10,17 +10,25 @@ function formatMinutes(minutes: number): string {
   return hours > 0 ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
 }
 
+interface Props {
+  daily: Daily;
+  openedLate: boolean;
+  over: boolean;
+  onOpenToday: () => void;
+}
+
 /** The streak after finishing a daily, the time until the next board, and an offer to open it once it's out. */
-export function DailyInfo({ daily, over, onOpenToday }: { daily: Daily; over: boolean; onOpenToday: () => void }) {
+export function DailyInfo({ daily, openedLate, over, onOpenToday }: Props) {
   const today = useClock(utcDate);
   const isToday = daily.date === today;
   return (
     <div className="daily-info">
+      {!over && !isToday && <p>This past board doesn’t count for your streak.</p>}
       {over && <Streak date={daily.date} today={today} />}
       {over && isToday && <Countdown date={daily.date} />}
       {/* Always present, so that screen readers announce the new board when it appears. */}
       <div className="new-daily" role="status">
-        {daily.date < today && (
+        {!isToday && !openedLate && (
           <>
             <span>Board #{numberOf(today)} is out.</span>
             <button type="button" className="button" onClick={onOpenToday}>

@@ -96,7 +96,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 **Done when** all of this works in the browser at desktop and phone width.
 
-### [ ] 9. Past dailies
+### [x] 9. Past dailies
 - A list of past boards, newest first, with the number, difficulty and your score. Unplayed boards are marked.
 - A past daily says that it doesn't count for the streak.
 - Links to days that haven't started open today's board with a message. Done in step 8.
@@ -137,6 +137,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 ### [ ] 14. Preview, swap and hand-make boards
 - `npm run daily:preview` lists the coming boards: number, date, difficulty, categories and answers per square.
+- Swapping a board or making one by hand must also update its difficulty in `daily/index.json`, which `npm run daily` writes from the board files.
 - To swap a board, start the workflow by hand on GitHub and enter its date. It refuses today and past days.
 - **Hand-made boards:** you can choose a future board's six categories yourself. They can be existing ones of any size, or custom ones made from a name, a description and a list of levels. Custom categories never appear in unlimited modes.
 - Mark these boards as made by hand, so `npm run daily` never replaces them. It still avoids their categories on the days around them. If a data refresh breaks one of the rules below, it warns you instead.

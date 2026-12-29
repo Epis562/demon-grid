@@ -1,8 +1,9 @@
 // Creates the daily boards for today and the next 7 days in public/data/daily, and updates the ones that haven't started.
+// Also lists every board in index.json, for the list of past boards.
 // Usage: npm run daily
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import type { Snapshot } from '../src/data/types.ts';
-import { addDays, isDaily, utcDate, type Daily } from '../src/game/daily.ts';
+import { addDays, FIRST_DAY, isDaily, utcDate, type Daily, type DailySummary } from '../src/game/daily.ts';
 import { DAYS_AHEAD, planDailies, REST_DAYS } from '../src/game/dailyPlanner.ts';
 
 const DATA = new URL('../public/data/', import.meta.url);
@@ -24,6 +25,13 @@ function parseDaily(text: string, date: string): Daily | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** Writes to a temporary file first, so that a stopped run can't leave half a file. */
+async function writeSafely(file: URL, text: string): Promise<void> {
+  const temporary = new URL(`${file.href}.tmp`);
+  await writeFile(temporary, text);
+  await rename(temporary, file);
 }
 
 /** One square per line, so changes are easy to read. */
@@ -57,11 +65,22 @@ for (const daily of planDailies(snapshot, existing, today)) {
   if (old === undefined || date > today) {
     const text = serialize(daily);
     if (text !== old) {
-      await writeFile(new URL(`${date}.json.tmp`, fileOf(date)), text);
-      await rename(new URL(`${date}.json.tmp`, fileOf(date)), fileOf(date));
+      await writeSafely(fileOf(date), text);
       status = old === undefined ? 'created' : 'updated';
     }
   }
   const labels = (axis: Daily['rows']) => axis.map((c) => c.label).join(', ');
   console.log(`${date} #${number} ${difficulty}, ${status}: ${labels(rows)} × ${labels(columns)}`);
 }
+
+const dates = (await readdir(new URL('daily/', DATA)))
+  .flatMap((name) => /^(\d{4}-\d{2}-\d{2})\.json$/.exec(name)?.[1] ?? [])
+  .filter((date) => date >= FIRST_DAY)
+  .sort();
+const index: DailySummary[] = [];
+for (const date of dates) {
+  const daily = parseDaily((await readText(fileOf(date))) ?? '', date);
+  if (daily) index.push({ date, difficulty: daily.difficulty });
+  else console.warn(`The board for ${date} is damaged, so it was left out of the list of past boards.`);
+}
+await writeSafely(fileOf('index'), `[\n${index.map((item) => JSON.stringify(item)).join(',\n')}\n]\n`);
