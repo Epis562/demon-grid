@@ -103,7 +103,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 **Done when** any past daily can be opened and finished without changing the streak.
 
-### [ ] 10. Stats window
+### [x] 10. Stats window
 - Shows the current and best streak, games played, average score and a bar for each score from 0 to 9.
 - Opens from a button at the top, and is offered after finishing a daily.
 - Says that stats are only saved in this browser.

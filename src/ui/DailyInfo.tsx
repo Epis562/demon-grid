@@ -15,10 +15,11 @@ interface Props {
   openedLate: boolean;
   over: boolean;
   onOpenToday: () => void;
+  onOpenStats: () => void;
 }
 
 /** The streak after finishing a daily, the time until the next board, and an offer to open it once it's out. */
-export function DailyInfo({ daily, openedLate, over, onOpenToday }: Props) {
+export function DailyInfo({ daily, openedLate, over, onOpenToday, onOpenStats }: Props) {
   const today = useClock(utcDate);
   const isToday = daily.date === today;
   return (
@@ -26,6 +27,11 @@ export function DailyInfo({ daily, openedLate, over, onOpenToday }: Props) {
       {!over && !isToday && <p>This past board doesn’t count for your streak.</p>}
       {over && <Streak date={daily.date} today={today} />}
       {over && isToday && <Countdown date={daily.date} />}
+      {over && (
+        <button type="button" className="text-button" onClick={onOpenStats}>
+          See your stats
+        </button>
+      )}
       {/* Always present, so that screen readers announce the new board when it appears. */}
       <div className="new-daily" role="status">
         {!isToday && !openedLate && (

@@ -89,7 +89,7 @@ Keep adjusting the categories and limits in `src/game/` as playtesting turns up 
 
 **Streak:** a board counts if it's finished before 00:00 UTC on its day, whatever the score. Giving up counts after at least one guess. Past boards can be played from a list, but don't count. A finished result is final.
 
-**Stats** use the same boards as the streak: current and best streak, games played, average score, and how often each score was reached.
+**Stats** use the same boards as the streak: current and best streak, games played, average score, and how often each score was reached. The Stats button is next to the daily's number, and the window says that they are saved only in this browser.
 
 Answers are present in the browser, so a determined player can look them up. That is fine for a casual game. Public leaderboards would need guesses checked on a server.
 

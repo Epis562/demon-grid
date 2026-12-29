@@ -23,6 +23,7 @@ What has been done on the game, newest day first. Within a day, entries are in t
 - The new buttons and label take up height, so on short windows (about 650 px) the buttons under the board need scrolling.
 - **Past dailies (roadmap step 9):** a Past boards button next to the daily's number lists earlier boards, newest first, with the difficulty, date and score, or whether they are unplayed or in progress. Past boards say that they don't count for the streak.
 - `npm run daily` also writes `daily/index.json`, which lists every board's date and difficulty. The list uses it instead of downloading every board. A damaged past board is left out with a warning.
+- **Stats window (roadmap step 10):** a Stats button next to the daily's number, and a link after finishing one, show the current and best streak, boards played, average score and a bar for each score. It says what counts, and that stats are saved only in this browser.
 
 ## 2026-12-28
 

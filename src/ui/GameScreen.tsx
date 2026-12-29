@@ -16,6 +16,7 @@ import { GuessDialog } from './GuessDialog.tsx';
 import { GuessTrack } from './GuessTrack.tsx';
 import logo from './images/logo.png';
 import { PastDialog } from './PastDialog.tsx';
+import { StatsDialog } from './StatsDialog.tsx';
 import { useGame, type Session } from './useGame.ts';
 
 interface Props {
@@ -25,7 +26,7 @@ interface Props {
 
 export function GameScreen({ snapshot, categories }: Props) {
   const { view, setGame, newBoard, openToday, openUnlimited, retry } = useGame(categories);
-  const [showPast, setShowPast] = useState(false);
+  const [panel, setPanel] = useState<'past' | 'stats' | null>(null);
   const daily = view.status === 'ready' ? view.session.daily : null;
   const current = (mode: typeof view.mode) => (view.mode === mode ? 'page' : undefined);
 
@@ -50,8 +51,11 @@ export function GameScreen({ snapshot, categories }: Props) {
                 #{daily.number} · {daily.difficulty}
               </p>
             )}
-            <button type="button" className="text-button" onClick={() => setShowPast(true)}>
+            <button type="button" className="text-button" onClick={() => setPanel('past')}>
               Past boards
+            </button>
+            <button type="button" className="text-button" onClick={() => setPanel('stats')}>
+              Stats
             </button>
           </div>
         )}
@@ -85,10 +89,12 @@ export function GameScreen({ snapshot, categories }: Props) {
           setGame={setGame}
           onNewBoard={newBoard}
           onOpenToday={openToday}
+          onOpenStats={() => setPanel('stats')}
         />
       )}
 
-      {showPast && <PastDialog openDate={daily?.date} onClosed={() => setShowPast(false)} />}
+      {panel === 'past' && <PastDialog openDate={daily?.date} onClosed={() => setPanel(null)} />}
+      {panel === 'stats' && <StatsDialog onClosed={() => setPanel(null)} />}
     </>
   );
 }
@@ -99,13 +105,14 @@ interface PlayProps {
   setGame: (game: Game) => void;
   onNewBoard: () => void;
   onOpenToday: () => void;
+  onOpenStats: () => void;
 }
 
 type OpenDialog = { type: 'square'; cell: number } | { type: 'give-up' } | { type: 'new-board' };
 
 const HEADINGS = { complete: 'Grid complete!', 'out-of-guesses': 'Out of guesses', 'gave-up': 'Grid over' };
 
-function Play({ snapshot, session, setGame, onNewBoard, onOpenToday }: PlayProps) {
+function Play({ snapshot, session, setGame, onNewBoard, onOpenToday, onOpenStats }: PlayProps) {
   const { daily, openedLate, board, game, notice } = session;
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
 
@@ -161,7 +168,15 @@ function Play({ snapshot, session, setGame, onNewBoard, onOpenToday }: PlayProps
         )}
       </div>
 
-      {daily && <DailyInfo daily={daily} openedLate={openedLate} over={!playing} onOpenToday={onOpenToday} />}
+      {daily && (
+        <DailyInfo
+          daily={daily}
+          openedLate={openedLate}
+          over={!playing}
+          onOpenToday={onOpenToday}
+          onOpenStats={onOpenStats}
+        />
+      )}
 
       <main>
         <GuessTrack game={game} />
