@@ -112,15 +112,15 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 ## Publishing
 
-### [ ] 11. Set up Cloudflare
-- **You:** create an API token that can only publish this site. Save it as a secret in the GitHub repository. Don't paste it in chat.
+### [x] 11. Set up Cloudflare
 - Add `wrangler.jsonc`, which tells Cloudflare to serve `dist/`. Done, along with `public/_headers` for caching and `npm run deploy`.
-- In Cloudflare, turn on Always Use HTTPS, and send `www.demongrid.com` to `demongrid.com`.
-- Publish once by hand and check https, both copy buttons and that new level data isn't kept back by caching.
+- In Cloudflare, turn on Always Use HTTPS (http already redirects, checked 2026-12-29). Still to do: send `www.demongrid.com` to `demongrid.com`.
+- Publish once by hand and check https, both copy buttons and that new level data isn't kept back by caching. Done on 2026-12-29.
 
 **Done when** the game opens on the domain. Don't share the address yet.
 
 ### [ ] 12. Create the data branch and publish automatically
+- **You:** create a Cloudflare API token limited to your account and `demongrid.com`. Save it in the GitHub repository's secrets as `CLOUDFLARE_API_TOKEN`, and the account ID as `CLOUDFLARE_ACCOUNT_ID`. Don't paste the token in chat.
 - Create a `data` branch holding only `levels.json` and `daily/`. `main` keeps its own `levels.json` for development and tests, refreshed by hand as now.
 - New workflow `.github/workflows/publish.yml`. On each push to `main`, it copies the files from `data` over `public/data/`, runs the tests and type check, builds, and publishes.
 - Only one publish runs at a time. If anything fails, the live site stays as it is.
