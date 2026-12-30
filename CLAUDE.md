@@ -15,7 +15,7 @@ An Immaculate Grid-style game: fill a 3×3 board with Geometry Dash extreme demo
 - `npm test`: run all tests (one file: `npx vitest run tests/board.test.ts`)
 - `npm run typecheck`: check types
 - `npm run build`: check types and build into `dist/`
-- `npm run deploy`: test, build and publish to `demongrid.com`, using `wrangler.jsonc`. This changes the live site, so run it only when the user asks
+- `npm run deploy`: test, build and publish to `demongrid.com`, using `wrangler.jsonc`. This changes the live site, so run it only when the user asks. It publishes the local data, not the `data` branch's
 - `npm run fetch-data`: refresh `public/data/levels.json` from AREDL and Pointercrate
 - `npm run daily`: create the daily boards for today and the next 7 days in `public/data/daily/`, which git ignores, and `index.json`, which lists them all
 
@@ -44,5 +44,7 @@ Node runs the `.ts` files directly. Keep the `.ts` or `.tsx` extension in import
 ## Git
 
 - The GitHub repository is public, so anything pushed can be read by anyone. Commit or push only when the user asks.
+- **Pushing to `main` publishes the live site**, through `.github/workflows/publish.yml`.
+- The `data` branch holds only the live site's `levels.json` and `daily/`. Never merge it with `main`.
 - Commits must use the GitHub noreply address set in this clone's local git config. The global config has a personal address, so set the local one again in a new clone.
 - Don't put personal details, such as email addresses, in project files.

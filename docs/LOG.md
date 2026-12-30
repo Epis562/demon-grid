@@ -2,6 +2,10 @@
 
 What has been done on the game, newest day first. Within a day, entries are in the order they happened. Simulation figures were correct when written and change with the data and settings.
 
+## 2026-12-30
+
+- **Automatic publishing (roadmap step 12, not running yet):** added `.github/workflows/publish.yml`. Each push to `main` takes the level data and daily boards from the `data` branch, tests, builds and publishes. A failure at any point leaves the live site as it is. Rehearsed every step except the real publish in a clean copy.
+
 ## 2026-12-29
 
 - **Daily boards (roadmap step 6):** `npm run daily` creates today's board and the next 7, each saved with its categories and answers. Boards for later days get fresh answers on every run and are replaced if they break a rule. Today's and past boards never change, and a damaged one stops the run.
