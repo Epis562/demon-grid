@@ -4,7 +4,11 @@ What has been done on the game, newest day first. Within a day, entries are in t
 
 ## 2026-12-30
 
-- **Automatic publishing (roadmap step 12, not running yet):** added `.github/workflows/publish.yml`. Each push to `main` takes the level data and daily boards from the `data` branch, tests, builds and publishes. A failure at any point leaves the live site as it is. Rehearsed every step except the real publish in a clean copy.
+- **Automatic publishing (roadmap step 12):** added `.github/workflows/publish.yml`. Each push to `main` takes the level data and daily boards from the `data` branch, tests, builds and publishes. A failure at any point leaves the live site as it is. The first run took about 20 seconds.
+- Checked that a failing test stops the publish, using a temporary branch. The live site stayed on the previous version.
+- **Daily job (roadmap step 13):** the publish workflow also runs at 22:17 UTC every day, or by hand. It refreshes the levels, creates the next board, tests, builds, saves to `data` and publishes. If the refresh fails twice, it carries on with the last good data and reports the failure at the end.
+- GitHub may turn off scheduled jobs after 60 days without activity, and doesn't say whether the job's own commits count. The job sends a warning after 50 days without a commit on `main`. Automatic workarounds were left out, because GitHub disabled a popular one for breaking its terms.
+- If a push and the daily job overlap, both run, one after the other.
 
 ## 2026-12-29
 

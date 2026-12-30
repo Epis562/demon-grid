@@ -1,18 +1,22 @@
 # Tests and builds the game, then publishes it to demongrid.com.
 # The level data and daily boards come from the `data` branch, not from main.
+# The daily run, or one started by hand, first refreshes the levels, creates the next board and saves both to `data`.
 name: Publish
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 22 * * *' # UTC. Not on the hour, when GitHub is busiest and may skip runs.
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # Only used to save to the `data` branch.
 
-# One at a time. A publish that has started is never stopped halfway.
+# One at a time. The others wait, so a push can't cancel a daily run.
 concurrency:
   group: publish
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   publish:
@@ -36,7 +40,7 @@ jobs:
         run: |
           cp data-branch/levels.json public/data/levels.json
           cp -r data-branch/daily public/data/
-          rm -rf data-branch
+          mv data-branch "$RUNNER_TEMP/data-branch"
 
       - uses: actions/setup-node@v7
         with:
@@ -45,12 +49,60 @@ jobs:
 
       # No package here needs its install script, so none is allowed to run.
       - run: npm ci --ignore-scripts
+
+      # AREDL or Pointercrate being down must not stop the daily boards, so this carries on with the last good
+      # data. The last step still reports the failure.
+      - name: Refresh the levels
+        id: refresh
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run fetch-data || (sleep 60 && npm run fetch-data)
+
+      - name: Create the daily boards
+        if: github.event_name != 'push'
+        run: npm run daily
+
       - run: npm test
       - name: Check types and build
         run: npm run build
+
+      # Before publishing, so that a board can't be live without being saved.
+      - name: Save to the data branch
+        if: github.event_name != 'push'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cp public/data/levels.json "$RUNNER_TEMP/data-branch/"
+          cp -r public/data/daily "$RUNNER_TEMP/data-branch/"
+          cd "$RUNNER_TEMP/data-branch"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Data for $(date -u +%F)"
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:data
 
       - name: Publish
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # The game is published by now. Failing here makes GitHub send an email.
+      - name: Report a failed refresh
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::The levels couldn't be refreshed. The site was published with the last good data."
+          exit 1
+
+      # GitHub turns off scheduled runs after 60 days without activity in the repository, and doesn't say
+      # whether this job's own commits count.
+      - name: Warn before GitHub turns off the daily run
+        if: github.event_name == 'schedule'
+        run: |
+          days=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          echo "The last commit on main is $days days old."
+          if [ "$days" -ge 50 ]; then
+            echo "::error::Push a commit to main soon, or GitHub may turn off the daily run."
+            exit 1
+          fi

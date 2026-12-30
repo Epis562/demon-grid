@@ -45,6 +45,6 @@ Node runs the `.ts` files directly. Keep the `.ts` or `.tsx` extension in import
 
 - The GitHub repository is public, so anything pushed can be read by anyone. Commit or push only when the user asks.
 - **Pushing to `main` publishes the live site**, through `.github/workflows/publish.yml`.
-- The `data` branch holds only the live site's `levels.json` and `daily/`. Never merge it with `main`.
+- The `data` branch holds only the live site's `levels.json` and `daily/`. The daily job in the same workflow updates it at 22:17 UTC. Never merge it with `main`.
 - Commits must use the GitHub noreply address set in this clone's local git config. The global config has a personal address, so set the local one again in a new clone.
 - Don't put personal details, such as email addresses, in project files.

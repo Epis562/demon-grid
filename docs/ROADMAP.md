@@ -119,7 +119,7 @@ Once data refreshes daily, categories and levels change without anyone watching.
 
 **Done when** the game opens on the domain. Don't share the address yet.
 
-### [ ] 12. Create the data branch and publish automatically
+### [x] 12. Create the data branch and publish automatically
 - **You:** create a Cloudflare API token limited to your account and `demongrid.com`. Save it in the GitHub repository's secrets as `CLOUDFLARE_API_TOKEN`, and the account ID as `CLOUDFLARE_ACCOUNT_ID`. Don't paste the token in chat.
 - Create a `data` branch holding only `levels.json` and `daily/`. `main` keeps its own `levels.json` for development and tests, refreshed by hand as now.
 - New workflow `.github/workflows/publish.yml`. On each push to `main`, it copies the files from `data` over `public/data/`, runs the tests and type check, builds, and publishes.
@@ -131,8 +131,9 @@ Once data refreshes daily, categories and levels change without anyone watching.
 - The same workflow also runs every day at 22:17 UTC, which avoids GitHub's busy start of the hour. In order: refresh the levels, create daily boards, test, build, save to `data`, publish.
 - If the level refresh fails, carry on with the last good data, so daily boards never depend on AREDL being up. Still report the failure.
 - GitHub can delay or skip scheduled jobs. The 7 days of ready boards cover about a week of failures.
-- In public repositories, GitHub turns off scheduled jobs after 60 days without activity. Check whether the job's own commits count as activity. If not, add a reminder.
-- **You:** check that GitHub's failure emails reach you.
+- In public repositories, GitHub turns off scheduled jobs after 60 days without activity. It doesn't say whether the job's own commits count, so the job fails, and sends an email, once `main` has had no commit for 50 days.
+- It can also be started by hand from the repository's Actions tab.
+- **You:** check that GitHub's failure emails reach you. Done on 2026-12-30.
 
 **Done when** it has worked 3 days in a row without help, and once with the level refresh made to fail.
 
